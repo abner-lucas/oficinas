@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Marca } from './Marca';
+import { BotaoTema } from './BotaoTema';
 import { OFICINAS } from '../data/site';
 
 /** Páginas de uma oficina: apresentação + subpáginas do catálogo */
@@ -61,7 +62,7 @@ export const Navbar: React.FC = () => {
   }, [aberto]);
 
   const ativo = (to: string) => pathname.replace(/\/$/, '') === to;
-  const reservar = atual ? `/${atual.slug}#reservar` : '/#oficinas';
+  const destino = atual ? '/' : '/#oficinas';
 
   return (
     <>
@@ -71,7 +72,7 @@ export const Navbar: React.FC = () => {
       <header
         className={`no-print fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-out-soft ${
           oculto && !aberto ? '-translate-y-full' : 'translate-y-0'
-        } ${rolou || aberto ? 'border-b-[1.5px] border-wb-ink bg-wb-canvas/95 backdrop-blur-md' : 'border-b-[1.5px] border-transparent'}`}
+        } ${rolou || aberto ? 'border-b-[1.5px] border-wb-ink bg-wb-canvas' : 'border-b-[1.5px] border-transparent'}`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1340px] items-center justify-between gap-4 px-4 sm:px-8">
           <Link to="/" aria-label="Oficinas do Prof. Abner Lucas — início" className="min-w-0">
@@ -105,8 +106,9 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Link to={reservar} className="wb-btn wb-btn-primary hidden h-11 px-5 text-[14.5px] sm:inline-flex">
-              {atual ? 'Reservar vaga' : 'Ver oficinas'}
+            <BotaoTema />
+            <Link to={destino} className="wb-btn wb-btn-primary hidden h-11 px-5 text-[14.5px] sm:inline-flex">
+              {atual ? 'Todas as oficinas' : 'Ver oficinas'}
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button
@@ -146,8 +148,8 @@ export const Navbar: React.FC = () => {
                   </ul>
                 </div>
               ))}
-              <Link to={reservar} className="wb-btn wb-btn-primary mt-8 h-13 w-full text-[16px]">
-                {atual ? 'Reservar vaga' : 'Ver oficinas'} <ArrowUpRight className="h-4 w-4" />
+              <Link to={destino} className="wb-btn wb-btn-primary mt-8 h-13 w-full text-[16px]">
+                {atual ? 'Todas as oficinas' : 'Ver oficinas'} <ArrowUpRight className="h-4 w-4" />
               </Link>
             </nav>
           </div>

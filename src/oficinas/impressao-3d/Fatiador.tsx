@@ -258,7 +258,7 @@ export default function Fatiador() {
           {/* barra de passos */}
           <ol className="flex flex-wrap gap-2 border-b border-wb-line bg-wb-bench px-4 py-3" aria-label="Seu progresso">
             {PASSOS.map(([id, nome], i) => (
-              <li key={id} className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ${feito[id] || (id === 'deitar' && deitada && feito.importar) ? 'bg-wb-ink text-white' : 'bg-white text-wb-ink-3'}`}>
+              <li key={id} className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ${feito[id] || (id === 'deitar' && deitada && feito.importar) ? 'bg-wb-ink text-wb-canvas' : 'bg-white text-wb-ink-3'}`}>
                 {feito[id] ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <span className="font-key text-[11px]">{i + 1}</span>}
                 {nome}
               </li>
@@ -382,7 +382,7 @@ export default function Fatiador() {
                     <Grupo titulo="Altura de camada">
                       <div className="grid grid-cols-4 gap-2">
                         {CAMADAS.map((c) => (
-                          <button key={c} type="button" aria-pressed={h === c} onClick={() => { setH(c); marcar('parametros', 'camada'); }} className={`h-11 rounded-lg border font-key text-[13px] font-bold ${h === c ? 'border-wb-ink bg-wb-ink text-white' : 'border-wb-line hover:border-wb-ink-3'}`}>
+                          <button key={c} type="button" aria-pressed={h === c} onClick={() => { setH(c); marcar('parametros', 'camada'); }} className={`h-11 rounded-lg border font-key text-[13px] font-bold ${h === c ? 'border-wb-ink bg-wb-ink text-wb-canvas' : 'border-wb-line hover:border-wb-ink-3'}`}>
                             {c.toFixed(2)}
                           </button>
                         ))}
@@ -393,7 +393,7 @@ export default function Fatiador() {
                     <Grupo titulo="Padrão do preenchimento">
                       <div className="grid grid-cols-3 gap-2">
                         {(['giroide', 'grade', 'linhas'] as Padrao[]).map((p) => (
-                          <button key={p} type="button" aria-pressed={padrao === p} onClick={() => { setPadrao(p); marcar('parametros', 'padrao'); }} className={`h-10 rounded-lg border text-[13.5px] font-semibold capitalize ${padrao === p ? 'border-wb-ink bg-wb-ink text-white' : 'border-wb-line hover:border-wb-ink-3'}`}>
+                          <button key={p} type="button" aria-pressed={padrao === p} onClick={() => { setPadrao(p); marcar('parametros', 'padrao'); }} className={`h-10 rounded-lg border text-[13.5px] font-semibold capitalize ${padrao === p ? 'border-wb-ink bg-wb-ink text-wb-canvas' : 'border-wb-line hover:border-wb-ink-3'}`}>
                             {p === 'giroide' ? 'Giroide' : p}
                           </button>
                         ))}

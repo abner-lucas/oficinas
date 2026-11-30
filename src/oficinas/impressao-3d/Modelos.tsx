@@ -121,7 +121,7 @@ const Dicionario: React.FC<{ aoUsar: (t: string) => void }> = ({ aoUsar }) => {
                 <button type="button" onClick={() => aoUsar(t.en)} className="hidden h-10 rounded-lg px-3 text-[13px] font-semibold text-white/80 hover:bg-white/10 sm:block" aria-label={`Usar ${t.en} na busca dos repositórios`}>
                   Buscar
                 </button>
-                <button type="button" onClick={() => copiar(t.en)} className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-bold text-wb-ink" aria-label={`Copiar ${t.en}`}>
+                <button type="button" onClick={() => copiar(t.en)} className="tema-claro inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-bold text-wb-ink" aria-label={`Copiar ${t.en}`}>
                   {copiado === t.en ? <Check className="h-4 w-4 text-wb-green" /> : <Copy className="h-4 w-4" />}
                   {copiado === t.en ? 'Copiado' : 'Copiar'}
                 </button>

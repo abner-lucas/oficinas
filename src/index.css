@@ -32,6 +32,56 @@
   --pontos: radial-gradient(circle at 1px 1px, rgb(17 22 29 / 0.13) 1px, transparent 1.4px);
 }
 
+:root { --wb-paper: #ffffff; color-scheme: light; }
+
+/* ---------------- Modo escuro ----------------
+   Segue o sistema por padrão; o botão do cabeçalho grava data-theme no <html>. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --wb-canvas: #0e1217; --wb-bench: #18202a; --wb-paper: #141a22;
+    --wb-ink: #eef1e8; --wb-ink-2: #bcc4cd; --wb-ink-3: #8f99a5;
+    --wb-line: #2c3540; --wb-grid: #222a34;
+    --wb-orange-ink: #ff8466;
+    --pontos: radial-gradient(circle at 1px 1px, rgb(238 241 232 / 0.09) 1px, transparent 1.4px);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --wb-canvas: #0e1217; --wb-bench: #18202a; --wb-paper: #141a22;
+  --wb-ink: #eef1e8; --wb-ink-2: #bcc4cd; --wb-ink-3: #8f99a5;
+  --wb-line: #2c3540; --wb-grid: #222a34;
+  --wb-orange-ink: #ff8466;
+  --pontos: radial-gradient(circle at 1px 1px, rgb(238 241 232 / 0.09) 1px, transparent 1.4px);
+  color-scheme: dark;
+}
+
+/* Áreas que continuam claras em qualquer tema (folha A4, réguas e desenhos técnicos) */
+.tema-claro {
+  --wb-canvas: #f1f2ec; --wb-bench: #e5e8de; --wb-paper: #ffffff;
+  --wb-ink: #11161d; --wb-ink-2: #39424d; --wb-ink-3: #5f6975;
+  --wb-line: #c9cec1; --wb-orange-ink: #c1351a;
+  color: var(--wb-ink);
+  color-scheme: light;
+}
+
+/* "Branco" da interface vira superfície do tema; quadros continuam escuros */
+.bg-white { background-color: var(--wb-paper); }
+.quadro { --wb-ink: #0a0d11; }
+:root[data-theme='dark'] .quadro { background-color: #070a0e; border-color: #2c3540; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .quadro { background-color: #070a0e; border-color: #2c3540; }
+}
+.tinta { fill: var(--wb-ink); }
+
+/* No escuro o destaque vira texto lima com sublinhado grosso (o marca-texto cobriria só meia letra) */
+:root[data-theme='dark'] .acento { color: var(--wb-lime); background: linear-gradient(transparent 90%, rgb(212 255 58 / 0.45) 90%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .acento { color: var(--wb-lime); background: linear-gradient(transparent 90%, rgb(212 255 58 / 0.45) 90%); }
+}
+
+/* Lima e coral são claros nos dois temas: texto sempre escuro por cima */
+.bg-wb-lime, .hover\:bg-wb-lime:hover, .wb-btn-primary, .bg-wb-orange { color: #11161d; }
+
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
@@ -71,7 +121,7 @@ p { text-wrap: pretty; }
 
 /* ---------------- Superfícies ---------------- */
 .wb-panel {
-  background: #fff;
+  background: var(--wb-paper);
   border: 1.5px solid var(--wb-ink);
   border-radius: 14px;
 }
@@ -109,12 +159,16 @@ p { text-wrap: pretty; }
   border: 1.5px solid var(--wb-ink);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
 }
+/* Troca de tema suave (sem animar a página inteira em quem pede menos movimento) */
+@media (prefers-reduced-motion: no-preference) {
+  body { transition: background-color 0.35s var(--ease), color 0.35s var(--ease); }
+}
 .wb-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--sombra); }
 .wb-btn:active { transform: translate(1px, 1px); box-shadow: none; }
 .wb-btn > svg:last-child:not(:first-child) { transition: transform 0.28s var(--ease); }
 .wb-btn:hover > svg:last-child:not(:first-child) { transform: translateX(3px); }
-.wb-btn-primary { background: var(--wb-lime); color: var(--wb-ink); }
-.wb-btn-dark { background: var(--wb-ink); color: #fff; }
+.wb-btn-primary { background: var(--wb-lime); color: #11161d; border-color: #11161d; }
+.wb-btn-dark { background: var(--wb-ink); color: var(--wb-canvas); }
 .wb-btn-dark:hover { box-shadow: 4px 4px 0 var(--wb-orange); }
 .quadro .wb-btn-primary:hover { box-shadow: 4px 4px 0 #fff; }
 
@@ -148,7 +202,7 @@ p { text-wrap: pretty; }
 
 /* Destaque de título: marca-texto lima por trás das palavras */
 .acento {
-  color: var(--wb-ink);
+  color: #11161d;
   background: linear-gradient(transparent 58%, var(--wb-lime) 58%, var(--wb-lime) 92%, transparent 92%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;

@@ -1,15 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Check, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { Cascata, CascataItem, MeandroVivo, Revelar, SecaoViva, TituloPalavras } from '../../components/motion';
 import { Foto, Rotulo, TituloSecao } from '../../components/ui';
 import { ChaveiroSvg, IlustracaoEtapa, ImpressoraCoreXY } from './componentes/ilustracoes';
 import { APRENDIZADOS, CONTATO, CORES_PLA, ETAPAS, ICONES_TAG, PUBLICO, foto, type IconeTag } from './dados';
 
 const FAIXA = ['.STL', '.3MF', 'paquímetro digital', 'camada 0,20 mm', 'PLA a 210 °C', 'giroide 15%', 'CoreXY', 'texto em relevo', 'mesa PEI', 'canetas 3D', 'primeira camada'];
-
-const PERFIS = ['Estudante do IFPA Breves', 'Servidor(a) do IFPA', 'Estudante de escola pública', 'Comunidade externa'];
 
 export const Apresentacao: React.FC = () => {
   const [nome, setNome] = useState('MARAJÓ');
@@ -25,7 +23,6 @@ export const Apresentacao: React.FC = () => {
       <Leva nome={nome} setNome={setNome} cor={cor} setCor={setCor} icone={icone} setIcone={setIcone} />
       <Bancada />
       <Explorar />
-      <Reservar nome={nome} />
     </>
   );
 };
@@ -62,11 +59,11 @@ const Hero: React.FC = () => (
           ))}
         </dl>
         <div className="wb-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '0.7s' }}>
-          <Link to="/impressao-3d#reservar" className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">
-            Reservar minha vaga <ArrowRight className="h-4 w-4" />
+          <Link to="/impressao-3d/fatiador" className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">
+            Treinar no fatiador <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/impressao-3d/fatiador" className="wb-btn wb-btn-dark h-13 px-6 text-[16px]">
-            Treinar no fatiador <ArrowUpRight className="h-4 w-4" />
+          <Link to="/impressao-3d/modelos" className="wb-btn wb-btn-dark h-13 px-6 text-[16px]">
+            Achar modelos prontos <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -122,7 +119,7 @@ const ParaQuem: React.FC = () => (
         <Cascata as="ul" className="mt-8 divide-y divide-wb-line border-y border-wb-line">
           {APRENDIZADOS.map((a) => (
             <CascataItem as="li" key={a} className="flex items-start gap-4 py-4 text-[16px] leading-snug">
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-wb-ink text-white">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-wb-ink text-wb-canvas">
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
               </span>
               {a}
@@ -230,7 +227,7 @@ const Leva: React.FC<{
                   type="button"
                   aria-pressed={cor === c.hex}
                   onClick={() => setCor(c.hex)}
-                  className={`flex h-11 items-center gap-2 rounded-xl border px-3 text-[14px] font-medium transition-colors ${cor === c.hex ? 'border-wb-ink bg-white' : 'border-wb-line bg-white/60 hover:border-wb-ink-3'}`}
+                  className={`flex h-11 items-center gap-2 rounded-xl border px-3 text-[14px] font-medium transition-colors ${cor === c.hex ? 'border-wb-ink bg-white' : 'border-wb-line bg-white hover:border-wb-ink-3'}`}
                 >
                   <span className="h-5 w-5 rounded-full" style={{ background: c.hex }} aria-hidden="true" />
                   {c.nome}
@@ -247,7 +244,7 @@ const Leva: React.FC<{
                   type="button"
                   aria-pressed={icone === i.id}
                   onClick={() => setIcone(i.id)}
-                  className={`h-11 rounded-xl border px-4 text-[14px] font-medium transition-colors ${icone === i.id ? 'border-wb-ink bg-wb-ink text-white' : 'border-wb-line bg-white hover:border-wb-ink-3'}`}
+                  className={`h-11 rounded-xl border px-4 text-[14px] font-medium transition-colors ${icone === i.id ? 'border-wb-ink bg-wb-ink text-wb-canvas' : 'border-wb-line bg-white hover:border-wb-ink-3'}`}
                 >
                   {i.nome}
                 </button>
@@ -335,69 +332,3 @@ const Explorar: React.FC = () => (
     </div>
   </SecaoViva>
 );
-
-const Reservar: React.FC<{ nome: string }> = ({ nome }) => {
-  const [dados, setDados] = useState({ pessoa: '', perfil: PERFIS[0], chaveiro: '' });
-  const textoChaveiro = dados.chaveiro || nome;
-  const corpo = [
-    'Olá! Quero reservar uma vaga na Oficina de Introdução à Impressão 3D.',
-    '',
-    `Nome: ${dados.pessoa}`,
-    `Perfil: ${dados.perfil}`,
-    `Texto do meu chaveiro: ${textoChaveiro}`,
-    '',
-    'Fico no aguardo das próximas datas.',
-  ].join('\n');
-  const mailto = `mailto:${CONTATO.email}?subject=${encodeURIComponent('Reserva — Oficina de Impressão 3D')}&body=${encodeURIComponent(corpo)}`;
-
-  return (
-    <SecaoViva id="reservar" aria-labelledby="t-reservar" className="scroll-mt-20 px-3 pb-16 pt-3">
-      <div className="relative overflow-hidden rounded-[28px] border-[1.5px] border-wb-ink bg-wb-orange px-4 py-16 text-wb-ink sm:px-8 sm:py-20">
-        <div className="halftone pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[1fr_1.05fr]">
-          <div>
-            <p className="rotulo !text-wb-ink"><span className="glifo text-wb-ink" aria-hidden="true" />Reserve sua vaga</p>
-            <h2 id="t-reservar" className="mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1] tracking-[-0.035em]">
-              <TituloPalavras texto="Garanta o seu lugar na próxima turma." />
-            </h2>
-            <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed">
-              As vagas são limitadas pelo número de máquinas. Preencha e envie o pedido para o e-mail do laboratório; a equipe responde com as datas das próximas turmas.
-            </p>
-            <p className="mt-6 text-[15px] font-semibold">
-              <a href={`mailto:${CONTATO.email}`} className="underline underline-offset-4">{CONTATO.email}</a>
-
-            </p>
-          </div>
-          <form
-            className="rounded-[22px] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.5)] sm:p-8"
-            onSubmit={(e) => {
-              e.preventDefault();
-              location.href = mailto;
-            }}
-          >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block sm:col-span-2">
-                <span className="text-[14px] font-semibold">Nome completo</span>
-                <input required value={dados.pessoa} onChange={(e) => setDados({ ...dados, pessoa: e.target.value })} autoComplete="name" className="mt-1.5 h-12 w-full rounded-xl border border-wb-line px-4 outline-none focus:border-wb-orange" />
-              </label>
-              <label className="block">
-                <span className="text-[14px] font-semibold">Perfil</span>
-                <select value={dados.perfil} onChange={(e) => setDados({ ...dados, perfil: e.target.value })} className="mt-1.5 h-12 w-full rounded-xl border border-wb-line bg-white px-3 outline-none focus:border-wb-orange">
-                  {PERFIS.map((p) => <option key={p}>{p}</option>)}
-                </select>
-              </label>
-              <label className="block">
-                <span className="text-[14px] font-semibold">Texto do chaveiro</span>
-                <input maxLength={12} value={textoChaveiro} onChange={(e) => setDados({ ...dados, chaveiro: e.target.value.toUpperCase() })} className="mt-1.5 h-12 w-full rounded-xl border border-wb-line px-4 font-key font-bold outline-none focus:border-wb-orange" />
-              </label>
-            </div>
-            <button type="submit" className="wb-btn wb-btn-dark mt-6 h-13 w-full text-[16px]">
-              <Mail className="h-4 w-4" /> Enviar pedido de reserva
-            </button>
-            <p className="mt-3 text-[12.5px] text-wb-ink-3">Abre o seu aplicativo de e-mail com a mensagem pronta. Nada é enviado sem você confirmar.</p>
-          </form>
-        </div>
-      </div>
-    </SecaoViva>
-  );
-};

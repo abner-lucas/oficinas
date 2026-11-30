@@ -10,7 +10,7 @@ export const SITE = {
   professor: 'Prof. Abner Lucas',
   instituicao: 'IFPA Campus Breves',
   cidade: 'Breves, Marajó (PA)',
-  // Contato para reservas. Troque aqui se quiser outro endereço.
+  // E-mail de contato exibido no portal. Troque aqui se quiser outro endereço.
   email: 'makermarajo@ifpa.edu.br',
   local: 'Laboratório IFPA MAKER Marajó',
   localSite: 'https://makermarajo.com',

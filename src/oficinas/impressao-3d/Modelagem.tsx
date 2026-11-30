@@ -165,7 +165,7 @@ const Escala: React.FC = () => {
             <li><b className="text-wb-ink">Arquivo enorme ou minúsculo?</b> Ele pode ter sido desenhado em polegadas (multiplique por 25,4) ou em metros.</li>
           </ul>
         </div>
-        <Revelar className="wb-panel p-4 sm:p-6">
+        <Revelar className="tema-claro wb-panel p-4 sm:p-6">
           <Paquimetro mm={mm} objeto={obj} />
           <label className="mt-2 block">
             <span className="flex justify-between text-[14px] font-semibold">Abrir o paquímetro <span className="font-key text-wb-ink-2">{mm.toFixed(1)} mm</span></span>
@@ -173,7 +173,7 @@ const Escala: React.FC = () => {
           </label>
           <div className="mt-3 flex flex-wrap gap-2">
             {OBJETOS.map((o) => (
-              <button key={o.nome} type="button" aria-pressed={obj?.nome === o.nome} onClick={() => setObj(o)} className={`h-10 rounded-lg border px-3 text-[13.5px] font-semibold ${obj?.nome === o.nome ? 'border-wb-ink bg-wb-ink text-white' : 'border-wb-line hover:border-wb-ink-3'}`}>
+              <button key={o.nome} type="button" aria-pressed={obj?.nome === o.nome} onClick={() => setObj(o)} className={`h-10 rounded-lg border px-3 text-[13.5px] font-semibold ${obj?.nome === o.nome ? 'border-wb-ink bg-wb-ink text-wb-canvas' : 'border-wb-line hover:border-wb-ink-3'}`}>
                 {o.nome}
               </button>
             ))}
@@ -230,7 +230,7 @@ const BoaParaImprimir: React.FC = () => {
       <div className="mx-auto max-w-[1240px]">
         <TituloSecao id="t-boa" rotulo="Peça boa para imprimir" titulo="Base plana, balanços até 45° e paredes de pelo menos 1,2 mm." cor="var(--wb-red)" />
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
-          <Revelar className="wb-panel p-5 sm:p-6">
+          <Revelar className="tema-claro wb-panel p-5 sm:p-6">
             <h3 className="text-[20px] font-bold">Balanços (overhang)</h3>
             <p className="mt-1 text-[15px] text-wb-ink-2">Cada camada precisa se apoiar na de baixo. Incline a parede e veja quando ela começa a cair.</p>
             <Balanco ang={ang} />
@@ -239,7 +239,7 @@ const BoaParaImprimir: React.FC = () => {
               <input type="range" className="faixa" min={0} max={75} value={ang} onChange={(e) => setAng(Number(e.target.value))} />
             </label>
           </Revelar>
-          <Revelar className="wb-panel p-5 sm:p-6" atraso={0.08}>
+          <Revelar className="tema-claro wb-panel p-5 sm:p-6" atraso={0.08}>
             <h3 className="text-[20px] font-bold">Espessura mínima</h3>
             <p className="mt-1 text-[15px] text-wb-ink-2">O bico de 0,4 mm faz linhas de ~0,42 mm. Uma parede precisa caber em pelo menos duas linhas.</p>
             <Espessura mm={esp} />

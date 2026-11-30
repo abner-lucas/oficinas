@@ -47,7 +47,7 @@ export default function Apoio() {
 
       {/* Folha A4: aparece na tela como cartão e sai limpa na impressão */}
       <section aria-labelledby="t-resumo" className="px-4 pb-10 sm:px-8">
-        <article className="mx-auto max-w-[860px] rounded-[16px] border-[1.5px] border-wb-ink bg-white p-6 text-wb-ink shadow-[6px_6px_0_var(--wb-ink)] sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0">
+        <article className="tema-claro mx-auto max-w-[860px] rounded-[16px] border-[1.5px] border-wb-ink bg-white p-6 text-wb-ink shadow-[6px_6px_0_var(--wb-ink)] sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0">
           <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-wb-ink pb-4">
             <div>
               <p className="text-[12px] font-bold tracking-wide text-wb-ink-2">OFICINAS · PROF. ABNER LUCAS — IFPA CAMPUS BREVES</p>

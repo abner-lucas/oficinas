@@ -16,14 +16,14 @@ const PRINCIPIOS = [
 const BancadaHero: React.FC = () => (
   <div className="relative mx-auto aspect-[5/4] w-full max-w-[520px]">
     <svg viewBox="0 0 500 400" className="absolute inset-0 h-full w-full" role="img" aria-label="Ilustração: camadas coloridas empilhadas formando uma peça sobre a bancada">
-      <rect x="20" y="330" width="460" height="18" rx="9" fill="#11161D" />
-      <rect x="60" y="348" width="14" height="40" fill="#11161D" />
-      <rect x="426" y="348" width="14" height="40" fill="#11161D" />
+      <rect x="20" y="330" width="460" height="18" rx="9" className="tinta" />
+      <rect x="60" y="348" width="14" height="40" className="tinta" />
+      <rect x="426" y="348" width="14" height="40" className="tinta" />
       {[
         ['#D4FF3A', 70, 360],
         ['#FF5A36', 90, 320],
         ['#2563EB', 110, 280],
-        ['#11161D', 130, 240],
+        ['var(--wb-ink)', 130, 240],
         ['#F5B700', 150, 200],
         ['#FF5A36', 175, 150],
         ['#D4FF3A', 200, 100],
@@ -35,11 +35,10 @@ const BancadaHero: React.FC = () => (
           width={w as number}
           height="28"
           rx="14"
-          fill={c as string}
           stroke="#11161D"
           strokeWidth="2"
           className="camada-svg"
-          style={{ animationDelay: `${0.25 + i * 0.22}s`, animationDuration: '0.7s' }}
+          style={{ fill: c as string, animationDelay: `${0.25 + i * 0.22}s`, animationDuration: '0.7s' }}
         />
       ))}
       {/* bico desenhando a última camada */}
@@ -48,10 +47,10 @@ const BancadaHero: React.FC = () => (
         <path d="M212 78h12l-6 10z" fill="#11161D" />
       </g>
     </svg>
-    <span className="flutua absolute right-0 top-[6%] rounded-full border-[1.5px] border-wb-ink bg-white px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_#11161D]" style={{ ['--giro' as string]: '6deg' }}>
+    <span className="flutua absolute right-0 top-[6%] rounded-full border-[1.5px] border-wb-ink bg-white px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '6deg' }}>
       aprender fazendo
     </span>
-    <span className="flutua absolute left-0 top-[38%] rounded-full border-[1.5px] border-wb-ink bg-wb-lime px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_#11161D]" style={{ ['--giro' as string]: '-5deg', animationDelay: '-2s' }}>
+    <span className="flutua absolute left-0 top-[38%] rounded-full border-[1.5px] border-wb-ink bg-wb-lime px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '-5deg', animationDelay: '-2s' }}>
       camada por camada
     </span>
   </div>
@@ -174,7 +173,7 @@ export const Inicio: React.FC = () => (
           <h2 id="t-local" className="mt-4 text-[clamp(1.7rem,3.4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
             {SITE.local}, {SITE.instituicao}.
           </h2>
-          <p className="mt-3 max-w-2xl text-[16.5px] text-wb-ink-2">Equipamentos de verdade, na bancada, com turmas pequenas. Datas e vagas são combinadas por e-mail.</p>
+          <p className="mt-3 max-w-2xl text-[16.5px] text-wb-ink-2">Equipamentos de verdade, na bancada, com turmas pequenas. Quer levar uma oficina para a sua turma? Fale por e-mail.</p>
         </div>
         <a href={`mailto:${SITE.email}`} className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">{SITE.email}</a>
       </Revelar>

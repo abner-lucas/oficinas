@@ -8,9 +8,11 @@ const PARAMETROS = [
   ['Bico', '0,4 mm · ~210 °C (PLA)'],
   ['Mesa PEI', '~60 °C'],
   ['Filamento', 'PLA 1,75 mm'],
-  ['Camada', '0,20 mm'],
-  ['Paredes', '3'],
-  ['Preenchimento', '15% giroide'],
+  ['Impressora', 'Elegoo Centauri Carbon 0.4 nozzle'],
+  ['Processo', '0.20mm Standard'],
+  ['Perímetros', '2 (topo 5 · base 3)'],
+  ['Preenchimento', '15% Zigue-Zague'],
+  ['Suporte', 'desligado (limite 30°)'],
 ];
 
 const PRIMEIRA_CAMADA = [
@@ -80,8 +82,8 @@ export default function Apoio() {
                   ))}
                 </tbody>
               </table>
-              <h3 className="mt-5 text-[15px] font-extrabold">Atalhos do fatiador</h3>
-              <p className="mt-1 font-key text-[13px] leading-relaxed">M mover · R girar · F deitar na face · S escalar<br />Botão direito → Adicionar peça → Texto</p>
+              <h3 className="mt-5 text-[15px] font-extrabold">Atalhos do ElegooSlicer</h3>
+              <p className="mt-1 font-key text-[13px] leading-relaxed">Ctrl+I importar · M mover · R rotacionar · S escala<br />F apoiar face à superfície · T texto<br />Botão direito → Adicionar Peça → Texto · Fatiar Mesa</p>
             </div>
             <div className="sem-quebra">
               <h3 className="text-[15px] font-extrabold">Olhe a primeira camada</h3>

@@ -89,7 +89,7 @@ export const Navbar: React.FC = () => {
                     key={r.to}
                     to={r.to}
                     aria-current={ativo(r.to) ? 'page' : undefined}
-                    className={`relative rounded-[10px] px-3.5 py-2 text-[14px] font-semibold transition-colors ${ativo(r.to) ? 'text-wb-ink' : 'text-wb-ink-2 hover:text-wb-ink'}`}
+                    className={`relative rounded-[10px] px-3.5 py-2 text-[14px] font-semibold transition-colors ${ativo(r.to) ? 'text-[#11161d]' : 'text-wb-ink-2 hover:text-wb-ink'}`}
                   >
                     {ativo(r.to) && <motion.span layoutId="aba-ativa" className="absolute inset-0 rounded-[10px] bg-wb-lime" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                     <span className="relative">{r.curto}</span>

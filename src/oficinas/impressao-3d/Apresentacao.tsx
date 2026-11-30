@@ -260,9 +260,9 @@ const Leva: React.FC<{
         <ChaveiroSvg texto={nome} cor={cor} icone={icone} className="w-full" />
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            ['tempo por peça', '≈ 4–5 min'],
-            ['filamento', '≈ 4 g'],
-            ['camadas', '16'],
+            ['tempo por peça', '≈ 4 min'],
+            ['filamento', '≈ 3,5 g'],
+            ['camadas', '21'],
           ].map(([l, v]) => (
             <div key={l} className="wb-panel px-2 py-3">
               <dt className="text-[12px] text-wb-ink-3">{l}</dt>
@@ -270,7 +270,7 @@ const Leva: React.FC<{
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-[12.5px] text-wb-ink-3">Valores estimados pelo simulador, com camada de 0,20 mm e 3 paredes.</p>
+        <p className="mt-2 text-[12.5px] text-wb-ink-3">Estimativa do simulador com a predefinição 0.20mm Standard (2 perímetros, 15%) e nome com 1 mm de relevo.</p>
       </Revelar>
     </div>
   </SecaoViva>

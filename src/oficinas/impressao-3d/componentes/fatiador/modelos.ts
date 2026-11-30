@@ -16,7 +16,7 @@ export type Modelo = {
 
 export const MODELOS: Modelo[] = [
   { id: 'chaveiro', nome: 'Chaveiro / tag', desc: '50 × 22 × 3,2 mm com furo para argola. Chega em pé: deite antes de fatiar.', inicial: [Math.PI / 2, 0, 0], textoX: 5 },
-  { id: 'suporte', nome: 'Suporte de celular', desc: 'Chega em pé, com a haste inclinada no ar. Compare suportes ligados e a peça deitada.', inicial: [Math.PI / 2, 0, 0], textoX: 0 },
+  { id: 'suporte', nome: 'Suporte de celular', desc: 'Chega na posição de uso. A haste a 37° passa no ângulo de limite padrão (30°): gire 90° em X e veja o vermelho aparecer.', inicial: [Math.PI / 2, 0, 0], textoX: 0 },
   { id: 'engrenagem', nome: 'Engrenagem Ø 44 mm', desc: 'Chega rolando de lado. Deitada, fica estável e sem suporte.', inicial: [0, Math.PI / 2, 0], textoX: 0 },
 ];
 

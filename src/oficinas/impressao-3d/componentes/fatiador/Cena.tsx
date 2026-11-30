@@ -72,7 +72,7 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
     const cena = new THREE.Scene();
-    cena.background = new THREE.Color('#202523');
+    cena.background = new THREE.Color('#e9ebee'); // fundo claro como o tema padrão do ElegooSlicer
     const cam = new THREE.PerspectiveCamera(38, 1, 1, 3000);
     cam.up.set(0, 0, 1);
     cam.position.set(90, -260, 190);
@@ -93,13 +93,13 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     cena.add(mesa);
     const borda = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(MESA, MESA, MESA)),
-      new THREE.LineBasicMaterial({ color: 0x5b6461, transparent: true, opacity: 0.5 })
+      new THREE.LineBasicMaterial({ color: 0x9aa1a9, transparent: true, opacity: 0.6 })
     );
     borda.position.z = MESA / 2;
     cena.add(borda);
     const moldura = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.PlaneGeometry(MESA, MESA)),
-      new THREE.LineBasicMaterial({ color: 0xff6b35 })
+      new THREE.LineBasicMaterial({ color: 0x1a86f0 })
     );
     cena.add(moldura);
 
@@ -108,7 +108,7 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     const fantasma = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, depthWrite: false }));
     const bal = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xdc2626, polygonOffset: true, polygonOffsetFactor: -1, clippingPlanes: [plano], side: THREE.DoubleSide }));
     const sup = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0x1e8e3e, transparent: true, opacity: 0.55, clippingPlanes: [plano], side: THREE.DoubleSide, depthWrite: false }));
-    const linhas = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xeab308 }));
+    const linhas = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x1f2329 }));
     cena.add(peca, fantasma, bal, sup, linhas);
 
     let raf = 0, visivel = true;
@@ -165,7 +165,7 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     const c = s.current;
     if (!c) return;
     (c.peca.material as THREE.MeshStandardMaterial).color.set(cor);
-    (c.moldura.material as THREE.LineBasicMaterial).color.set(foraDaMesa ? 0xdc2626 : 0xff6b35);
+    (c.moldura.material as THREE.LineBasicMaterial).color.set(foraDaMesa ? 0xdc2626 : 0x1a86f0);
   }, [cor, foraDaMesa]);
 
   useEffect(() => {

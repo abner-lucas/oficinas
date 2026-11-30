@@ -302,3 +302,17 @@ input[type='range'].faixa::-moz-range-thumb { width: 18px; height: 18px; border-
   a { color: inherit; text-decoration: none; }
   .sem-quebra { break-inside: avoid; }
 }
+
+/* ---------------- Simulador do ElegooSlicer ---------------- */
+.elegoo { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-variation-settings: normal; }
+.elegoo .campo {
+  height: 28px; width: 100%; min-width: 0; border: 1px solid #d0d4d9; border-radius: 3px;
+  background: #fff; padding: 0 6px; font-size: 13px; color: #1f2329; outline: none;
+}
+.elegoo .campo:focus { border-color: #1a86f0; }
+.elegoo .campo:disabled, .elegoo .campo[readonly] { background: #f2f3f5; color: #777; }
+/* Passo a passo: anel pulsante no controle que o aluno deve usar agora */
+.guia-alvo { position: relative; z-index: 1; box-shadow: 0 0 0 3px #d4ff3a, 0 0 0 5px #11161d; animation: guia-pulsa 1.4s ease-in-out infinite; }
+@keyframes guia-pulsa { 50% { box-shadow: 0 0 0 6px #d4ff3a, 0 0 0 8px #11161d; } }
+@keyframes fatiando { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+@media (prefers-reduced-motion: reduce) { .guia-alvo { animation: none; } }

@@ -1,7 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { LARGURA_LINHA } from '../../lib/estimativa';
 
-export type Padrao = 'giroide' | 'grade' | 'linhas';
+export type Padrao = 'zigue' | 'grade' | 'giroide';
+
+/** Cores do "Tipo de Linha" na Pré-visualização do ElegooSlicer/OrcaSlicer */
+export const CORES_LINHA = {
+  externo: '#FF7D38',
+  interno: '#FFE64D',
+  preenchimento: '#B03029',
+  topo: '#F04040',
+  base: '#9654CC',
+  suporte: '#00C000',
+};
 
 type Props = {
   contornos: number[][];
@@ -11,7 +21,7 @@ type Props = {
   padrao: Padrao;
   camada: number; // índice 1..total
   total: number;
-  solida: boolean; // camada de fundo/topo (100%)
+  solida: 'topo' | 'base' | null; // camadas sólidas de topo/base (100%)
 };
 
 /**
@@ -29,7 +39,7 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
     cv.height = H * dpr;
     const g = cv.getContext('2d')!;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = '#1d2120';
+    g.fillStyle = '#2b2f33';
     g.fillRect(0, 0, W, H);
 
     const bw = caixa.max[0] - caixa.min[0], bh = caixa.max[1] - caixa.min[1];
@@ -60,14 +70,14 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
     }
     g.save();
     g.clip(caminho, 'evenodd');
-    g.fillStyle = '#2b302e';
+    g.fillStyle = '#3a3f44';
     g.fillRect(0, 0, W, H);
 
     // Preenchimento: espaçamento real = largura da linha ÷ densidade
     const dens = solida ? 1 : preenchimento;
     if (dens > 0) {
       const lw = Math.max(1, LARGURA_LINHA * esc * 0.9);
-      g.strokeStyle = solida ? '#d9a514' : '#EAB308';
+      g.strokeStyle = solida === 'topo' ? CORES_LINHA.topo : solida === 'base' ? CORES_LINHA.base : CORES_LINHA.preenchimento;
       g.lineWidth = lw;
       const diag = Math.hypot(W, H);
       const esp = Math.max(lw * 1.05, ((solida ? 1 : padrao === 'grade' ? 2 : 1) * LARGURA_LINHA * esc) / dens);
@@ -98,7 +108,7 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
 
     // Paredes: cada traço de largura 2·n·linha recortado por dentro vira uma faixa de n linhas
     for (let n = paredes; n >= 1; n--) {
-      g.strokeStyle = n === 1 ? '#FF6B35' : n % 2 ? '#f08a4b' : '#c75a2a';
+      g.strokeStyle = n === 1 ? CORES_LINHA.externo : CORES_LINHA.interno;
       g.lineWidth = 2 * n * LARGURA_LINHA * esc;
       g.lineJoin = 'round';
       g.stroke(caminho);
@@ -107,14 +117,14 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
 
     g.fillStyle = 'rgba(255,255,255,0.75)';
     g.font = "12px 'JetBrains Mono Variable', monospace";
-    g.fillText(`camada ${camada}/${total}${solida ? ' · sólida (fundo/topo)' : ''}`, 12, H - 12);
+    g.fillText(`Camada ${camada}/${total}${solida === 'topo' ? ' · superfície superior' : solida === 'base' ? ' · superfície inferior' : ''}`, 12, H - 12);
   }, [contornos, caixa, paredes, preenchimento, padrao, camada, total, solida]);
 
   return (
     <canvas
       ref={ref}
       role="img"
-      aria-label={`Vista de cima da camada ${camada} de ${total}: paredes em laranja e preenchimento em amarelo`}
+      aria-label={`Vista de cima da camada ${camada} de ${total}, com as cores do Tipo de Linha do fatiador`}
       className="h-full w-full rounded-xl"
     />
   );

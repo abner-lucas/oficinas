@@ -52,8 +52,9 @@ export function area(p: Malha): number {
 }
 
 /**
- * Balanços: faces viradas para baixo mais inclinadas que o limite (medido a partir da vertical)
- * e que não estão apoiadas na mesa. Devolve a área projetada e o volume de ar embaixo delas.
+ * Balanços: faces viradas para baixo cuja inclinação em relação à horizontal é menor que o
+ * limite (como o "Ângulo de limite" do suporte no fatiador) e que não estão apoiadas na mesa.
+ * Devolve a área projetada e o volume de ar embaixo delas.
  */
 export function balancos(p: Malha, limiteGraus = 45) {
   const zMesa = caixa(p).min[2];

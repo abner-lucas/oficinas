@@ -1,6 +1,7 @@
 /**
  * Estimativa didática de tempo e filamento (não substitui o fatiador real).
- * Calibrada para dar a ordem de grandeza de uma CoreXY rápida com perfil padrão de PLA.
+ * Ordem de grandeza da Centauri Carbon com o perfil 0.20mm Standard e Elegoo PLA
+ * (vazão máx. do perfil: 21 mm³/s; aqui uma média menor por causa de acelerações e 1ª camada).
  */
 export interface Parametros {
   alturaCamada: number; // mm
@@ -17,7 +18,7 @@ export interface Geometria {
 }
 
 export const LARGURA_LINHA = 0.42; // mm, bico 0.4
-export const DENSIDADE_PLA = 1.24; // g/cm³
+export const DENSIDADE_PLA = 1.25; // g/cm³ (perfil Elegoo PLA @ECC)
 const SECAO_FILAMENTO = Math.PI * 0.875 ** 2; // mm², filamento 1.75 mm
 const VAZAO_BASE = 14; // mm³/s com camada de 0.20 mm
 const SEG_POR_CAMADA = 2.5; // trocas de camada, viagens e retrações

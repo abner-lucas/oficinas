@@ -1,0 +1,500 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #ff6b35;
+  --accent-glow: #ff6b352e;
+
+  /* Paleta IF MAKER sobre superfície clara de bancada */
+  --wb-canvas: #FBFAF7;
+  --wb-bench: #F3F1EC;
+  --wb-ink: #141816;
+  --wb-ink-2: #3F4743;
+  --wb-ink-3: #6A736E;
+  --wb-line: #E2DFD7;
+  --wb-grid: #e6dfd3;
+  --wb-axis: #2fb36b;
+  --wb-orange: #FF6B35;
+  --wb-blue: #0088CC;
+  --wb-green: #1E8E3E;
+  --wb-red: #DC2626;
+  --wb-yellow: #EAB308;
+  --wb-purple: #6D358A;
+  --wb-teal: #0f8a8a;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --glifo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0 16 8 8 16 0 8Z M8 4.2 4.2 8 8 11.8 11.8 8Z M8 6.4 9.6 8 8 9.6 6.4 8Z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --meandro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpath d='M0 9h6V1h10v6h-5V4' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M16 9h12' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
+  background-color: var(--wb-canvas);
+  color: var(--wb-ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--wb-canvas);
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
+  font-feature-settings: normal;
+  font-variant-ligatures: normal;
+}
+
+h1, h2, h3, h4, .font-brand {
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
+  font-feature-settings: normal;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Rótulos e indicadores técnicos: mesma família sans-serif com algarismos tabulares */
+.font-key {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wb-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------
+   Superfícies de painéis e cartões (.wb-panel) e modais (.wb-modal)
+------------------------------------------------------------------- */
+.wb-panel {
+  background-color: #ffffff;
+  border: 1px solid var(--wb-line);
+  border-radius: 16px;
+}
+
+.wb-panel-hover {
+  transition: border-color 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.wb-panel-hover:hover {
+  border-color: var(--wb-orange);
+}
+
+.wb-modal {
+  background-color: var(--wb-canvas);
+  color: var(--wb-ink);
+  border: 1px solid var(--wb-line);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px -16px rgba(22, 19, 15, 0.42);
+}
+
+/* ------------------------------------------------------------------
+   Botões: planos, cantos discretos, tipografia sans-serif limpa
+------------------------------------------------------------------- */
+.wb-btn {
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  min-height: 44px;
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.wb-btn:active {
+  transform: scale(0.98);
+}
+
+.wb-btn > svg:last-child:not(:first-child) {
+  transition: transform 0.28s var(--ease);
+}
+
+.wb-btn:hover > svg:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+
+.wb-btn-primary {
+  background: var(--wb-orange);
+  color: #fff;
+}
+
+.wb-btn-primary:hover {
+  background: #e5541f;
+}
+
+.wb-btn-green {
+  background: var(--wb-green);
+  color: #fff;
+}
+
+.wb-btn-green:hover {
+  background: #1b8a4e;
+}
+
+.wb-btn-dark {
+  background: var(--wb-ink);
+  color: #fff;
+}
+
+.wb-btn-dark:hover {
+  background: #2c2720;
+}
+
+/* Etiqueta técnica sans-serif */
+.wb-key {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--wb-ink-2);
+  background-color: var(--wb-bench);
+  border: 1px solid var(--wb-line);
+  border-radius: 8px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  align-items: center;
+}
+
+/* ------------------------------------------------------------------
+   Linguagem gráfica marajoara: losango concêntrico (glifo) e meandro
+------------------------------------------------------------------- */
+.marajo-glifo {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--glifo) center / contain no-repeat;
+  mask: var(--glifo) center / contain no-repeat;
+  animation: glifo-gira 9s linear infinite;
+}
+
+@keyframes glifo-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.marajo-meandro {
+  display: block;
+  height: 10px;
+  background-color: currentColor;
+  -webkit-mask: var(--meandro) left center / 28px 10px repeat-x;
+  mask: var(--meandro) left center / 28px 10px repeat-x;
+  opacity: 0.55;
+}
+
+/* 3D Perspective Workbench CAD Grid Floor */
+.wb-floor {
+  /* Piso de estúdio: poça de luz com queda suave, sem linhas de grade */
+  background:
+    radial-gradient(42% 38% at 50% 22%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 60% at 50% 30%, rgba(242, 98, 46, 0.05), rgba(242, 98, 46, 0) 75%),
+    linear-gradient(to bottom, rgba(22, 19, 15, 0.05), rgba(22, 19, 15, 0) 55%);
+  transform-origin: top;
+  pointer-events: none;
+  height: 120%;
+  position: absolute;
+  bottom: -62%;
+  left: -50%;
+  right: -50%;
+  transform: perspective(700px) rotateX(62deg);
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 22% 55%, transparent 92%);
+  mask-image: linear-gradient(transparent 0%, #000 22% 55%, transparent 92%);
+}
+
+/* 2D Technical Grid Background for Interactive Workbenches */
+.wb-grid-bg {
+  /* Superfície de bancada: grão fino + vinheta de luz (substitui a grade quadriculada) */
+  background-color: var(--wb-bench);
+  background-image:
+    radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(90% 80% at 100% 100%, rgba(22, 19, 15, 0.07), rgba(22, 19, 15, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0 0.05 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 160px 160px;
+}
+
+.halftone {
+  background-image: radial-gradient(var(--accent-glow) 1.4px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+@keyframes wb-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.wb-marquee {
+  animation: wb-marquee 38s linear infinite;
+}
+
+.wb-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes wb-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wb-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wb-floor-in {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateX(75deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateX(62deg);
+  }
+}
+
+@keyframes word-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes servo-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.wb-rise {
+  opacity: 0;
+  animation: 0.72s var(--ease) forwards wb-rise;
+}
+
+.wb-pop {
+  opacity: 0;
+  animation: 0.38s var(--ease) forwards wb-pop;
+}
+
+.wb-floor-in {
+  animation: 1.1s var(--ease) both wb-floor-in;
+}
+
+.word-rise {
+  opacity: 0;
+  animation: 0.7s var(--ease) forwards word-rise;
+  display: inline-block;
+}
+
+.servo-float {
+  animation: 3.4s ease-in-out infinite servo-float;
+}
+
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transform: translateY(16px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marajo-glifo {
+    animation: none;
+  }
+  .reveal,
+  .word-rise,
+  .wb-rise,
+  .wb-pop,
+  .wb-floor-in {
+    opacity: 1;
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Rótulo de seção: glifo marajoara + texto sem serifa */
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--wb-ink-2);
+  letter-spacing: 0;
+}
+
+.rotulo .marajo-glifo {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* Destaque em títulos: 100% sem serifa (NUNCA usar fonte serifada) */
+.acento {
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--wb-orange);
+  letter-spacing: -0.025em;
+}
+
+/* Frentes de onda do sensor ultrassônico (cartão de eletrônica) */
+.sonar-onda {
+  animation: sonar-onda 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-box: fill-box;
+  opacity: 0;
+}
+@keyframes sonar-onda {
+  0% { transform: translateX(0) scaleY(0.6); opacity: 0.9; }
+  100% { transform: translateX(240px) scaleY(1.25); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sonar-onda { animation: none; opacity: 0.5; }
+}
+
+/* Linha de luz estruturada do scanner 3D varrendo a peça */
+.scan-varre {
+  animation: scan-varre 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes scan-varre {
+  from { transform: translateY(26px); }
+  to { transform: translateY(132px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-varre { animation: none; transform: translateY(80px); }
+}
+
+/* display dos componentes fica na camada "components": utilitários como hidden/sm:inline-flex vencem */
+@layer components {
+  .wb-btn,
+  .wb-key {
+    display: inline-flex;
+  }
+}
+
+
+/* ==================================================================
+   Oficina de Impressão 3D — peças próprias
+================================================================== */
+:root {
+  /* Laranja escurecido para texto sobre fundo claro (contraste AA) */
+  --wb-orange-ink: #c2410c;
+}
+
+.acento { color: var(--wb-orange-ink); }
+
+/* Laranja Maker com texto escuro: contraste AA (branco sobre #FF6B35 não passa) */
+.wb-btn-primary { color: var(--wb-ink); }
+.wb-btn-primary:hover { background: #ff8a5c; }
+
+/* Legenda sobre foto: barra preta translúcida, texto branco */
+.foto-legenda {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: rgb(0 0 0 / 0.8);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  padding: 0.7rem 0.95rem;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* Grade milimetrada da mesa PEI (SVGs e painéis técnicos) */
+.mesa-mm {
+  background-color: #1d2120;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Impressora do topo: cabeçote vai e volta, camadas crescem */
+@keyframes cabecote-x { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(118px); } }
+@keyframes mesa-desce { 0% { transform: translateY(0); } 100% { transform: translateY(36px); } }
+@keyframes camada-entra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fio-cai { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.35; } }
+.cabecote { animation: cabecote-x 1.5s ease-in-out infinite; }
+.mesa-desce { animation: mesa-desce 14.4s steps(12, end) forwards; }
+.camada-svg { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: camada-entra 1.2s linear forwards; }
+.fio-quente { animation: fio-cai 0.6s ease-in-out infinite; }
+@keyframes pisca-led { 0%, 70%, 100% { opacity: 1; } 80% { opacity: 0.2; } }
+.led { animation: pisca-led 2.4s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecote, .mesa-desce, .fio-quente, .led { animation: none; }
+  .camada-svg { animation: none; transform: none; }
+}
+
+/* Slider técnico */
+input[type='range'].faixa {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].faixa::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--wb-line); }
+input[type='range'].faixa::-moz-range-track { height: 6px; border-radius: 99px; background: var(--wb-line); }
+input[type='range'].faixa::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--wb-orange); box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+input[type='range'].faixa::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--wb-orange);
+}
+
+/* Impressão: só o conteúdo, fundo branco, sem animações */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; }
+  .no-print, header, footer, nav { display: none !important; }
+  .so-print { display: block !important; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  section, [style] { clip-path: none !important; transform: none !important; opacity: 1 !important; }
+  a { color: inherit; text-decoration: none; }
+  .quebra-antes { break-before: page; }
+  .sem-quebra { break-inside: avoid; }
+}
+.so-print { display: none; }
+
+/* Traço SVG que se desenha (path com pathLength=1) */
+@keyframes traca { to { stroke-dashoffset: 0; } }
+.traco { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traca 0.7s ease-out forwards; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .traco { animation: none; stroke-dashoffset: 0; } }

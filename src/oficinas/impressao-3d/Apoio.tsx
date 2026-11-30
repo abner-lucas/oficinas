@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Printer, Search } from 'lucide-react';
-import { CabecalhoPagina, ProximaPagina, TituloSecao } from '../components/ui';
-import { Cascata, CascataItem, SecaoViva } from '../components/motion';
-import { CONTATO, ETAPAS, GLOSSARIO, REPOSITORIOS } from '../data/oficina';
+import { CabecalhoPagina, ProximaPagina, TituloSecao } from '../../components/ui';
+import { Cascata, CascataItem, SecaoViva } from '../../components/motion';
+import { CONTATO, ETAPAS, GLOSSARIO, REPOSITORIOS } from './dados';
 
 const PARAMETROS = [
   ['Bico', '0,4 mm · ~210 °C (PLA)'],
@@ -47,13 +47,13 @@ export default function Apoio() {
 
       {/* Folha A4: aparece na tela como cartão e sai limpa na impressão */}
       <section aria-labelledby="t-resumo" className="px-4 pb-10 sm:px-8">
-        <article className="mx-auto max-w-[860px] rounded-[18px] border border-wb-line bg-white p-6 text-wb-ink sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0">
+        <article className="mx-auto max-w-[860px] rounded-[16px] border-[1.5px] border-wb-ink bg-white p-6 text-wb-ink shadow-[6px_6px_0_var(--wb-ink)] sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0">
           <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-wb-ink pb-4">
             <div>
-              <p className="text-[12px] font-bold tracking-wide text-wb-ink-2">LABORATÓRIO IFPA MAKER MARAJÓ — IFPA CAMPUS BREVES</p>
+              <p className="text-[12px] font-bold tracking-wide text-wb-ink-2">OFICINAS · PROF. ABNER LUCAS — IFPA CAMPUS BREVES</p>
               <h2 id="t-resumo" className="mt-1 text-[26px] font-extrabold leading-tight tracking-tight">Introdução à Impressão 3D: do modelo pronto à peça na mão</h2>
             </div>
-            <p className="font-key text-[12px] text-wb-ink-2">{CONTATO.email}<br />makermarajo.com</p>
+            <p className="font-key text-[12px] text-wb-ink-2">{CONTATO.email}<br />{CONTATO.lab}</p>
           </header>
 
           <h3 className="mt-6 text-[15px] font-extrabold">O caminho da peça</h3>
@@ -124,7 +124,7 @@ export default function Apoio() {
         </div>
       </SecaoViva>
 
-      <ProximaPagina atual="/oficinas/impressao-3d/apoio" />
+      <ProximaPagina atual="/impressao-3d/apoio" />
     </>
   );
 }

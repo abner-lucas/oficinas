@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import type { IconeTag } from '../data/oficina';
+import type { IconeTag } from '../dados';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 
@@ -156,8 +156,8 @@ export const ChaveiroSvg: React.FC<{ texto: string; cor: string; icone: IconeTag
       <circle cx={ox + 24} cy={oy + H / 2 + 4} r="11" fill="#000" opacity="0.25" />
       <IconeTagSvg icone={icone} x={ox + 62} y={oy + H / 2} s={1.6} fill="#fff" />
       {/* relevo do texto: camada escura deslocada + face clara */}
-      <text x={ox + 82 + (W - 92) / 2} y={oy + H / 2 + tam * 0.36 + 4} textAnchor="middle" fontSize={tam} fontWeight="800" fill="#000" opacity="0.35" fontFamily="'Hanken Grotesk Variable', sans-serif">{nome}</text>
-      <text x={ox + 82 + (W - 92) / 2} y={oy + H / 2 + tam * 0.36} textAnchor="middle" fontSize={tam} fontWeight="800" fill="#fff" fontFamily="'Hanken Grotesk Variable', sans-serif">{nome}</text>
+      <text x={ox + 82 + (W - 92) / 2} y={oy + H / 2 + tam * 0.36 + 4} textAnchor="middle" fontSize={tam} fontWeight="800" fill="#000" opacity="0.35" fontFamily="'Bricolage Grotesque Variable', sans-serif">{nome}</text>
+      <text x={ox + 82 + (W - 92) / 2} y={oy + H / 2 + tam * 0.36} textAnchor="middle" fontSize={tam} fontWeight="800" fill="#fff" fontFamily="'Bricolage Grotesque Variable', sans-serif">{nome}</text>
       {/* cotas */}
       <g stroke="#EAB308" strokeWidth="1.2" fill="#EAB308" fontFamily={MONO} fontSize="11">
         <line x1={ox} y1={oy - 22} x2={ox + W} y2={oy - 22} />

@@ -4,14 +4,14 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js';
 import { AlertTriangle, Check, Download, FileUp, RotateCcw, RotateCw } from 'lucide-react';
-import { Cena, MESA } from '../components/fatiador/Cena';
-import { CorteCamada, type Padrao } from '../components/fatiador/CorteCamada';
-import { MODELOS, gerarModelo, gerarTexto, limparTexto, malhaDeStl, type ModeloId } from '../components/fatiador/modelos';
-import { balancos, caixa, contornos, normalDeitar, area, volume } from '../lib/malha';
-import { estimar, formatarTempo } from '../lib/estimativa';
-import { CabecalhoPagina, Dica, ProximaPagina, TituloSecao } from '../components/ui';
-import { Cascata, CascataItem, SecaoViva } from '../components/motion';
-import { CORES_PLA, FATIADORES } from '../data/oficina';
+import { Cena, MESA } from './componentes/fatiador/Cena';
+import { CorteCamada, type Padrao } from './componentes/fatiador/CorteCamada';
+import { MODELOS, gerarModelo, gerarTexto, limparTexto, malhaDeStl, type ModeloId } from './componentes/fatiador/modelos';
+import { balancos, caixa, contornos, normalDeitar, area, volume } from './lib/malha';
+import { estimar, formatarTempo } from './lib/estimativa';
+import { CabecalhoPagina, Dica, ProximaPagina, TituloSecao } from '../../components/ui';
+import { Cascata, CascataItem, SecaoViva } from '../../components/motion';
+import { CORES_PLA, FATIADORES } from './dados';
 
 type Aba = 'peca' | 'nome' | 'impressao' | 'previa';
 const ABAS: { id: Aba; nome: string; tecla: string }[] = [
@@ -254,7 +254,7 @@ export default function Fatiador() {
       />
 
       <section aria-label="Simulador" className="px-3 pb-10 sm:px-6">
-        <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[26px] border border-wb-line bg-white">
+        <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[22px] border-[1.5px] border-wb-ink bg-white shadow-[6px_6px_0_var(--wb-ink)]">
           {/* barra de passos */}
           <ol className="flex flex-wrap gap-2 border-b border-wb-line bg-wb-bench px-4 py-3" aria-label="Seu progresso">
             {PASSOS.map(([id, nome], i) => (
@@ -500,7 +500,7 @@ export default function Fatiador() {
         </div>
       </SecaoViva>
 
-      <ProximaPagina atual="/oficinas/impressao-3d/fatiador" />
+      <ProximaPagina atual="/impressao-3d/fatiador" />
     </>
   );
 }

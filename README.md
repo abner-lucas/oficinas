@@ -1,25 +1,40 @@
-# Oficina Prática: Introdução à Impressão 3D
+# Oficinas · Prof. Abner Lucas
 
-Portal da oficina do **Laboratório IFPA MAKER Marajó** (IFPA Campus Breves) — do modelo pronto à peça na mão.
+Portal das oficinas práticas ministradas pelo Prof. Abner Lucas no IFPA Campus Breves. Cada oficina tem página própria, simuladores e material de apoio para praticar antes e continuar depois.
 
-Site: https://abner-lucas.github.io/oficina-impressao-3d/
+Site: https://abner-lucas.github.io/oficinas/
 
-| Rota | Conteúdo |
+## Oficinas
+
+| Oficina | Rotas |
 |---|---|
-| `/oficinas/impressao-3d` | Apresentação, roteiro, personalizador do chaveiro, bancada real, reserva |
-| `/oficinas/impressao-3d/fatiador` | Simulador de fatiador (three.js): importar/STL, deitar, girar, escalar, texto em relevo, camada, paredes, preenchimento, suportes, prévia por camadas, estimativa e exportar .STL |
-| `/oficinas/impressao-3d/modelagem` | Baixar × adaptar × modelar, formatos, paquímetro interativo, balanços e espessura mínima, ferramentas |
-| `/oficinas/impressao-3d/modelos` | MakerWorld, Printables, Thingiverse, Thangs, dicionário de busca com copiar, checklist |
-| `/oficinas/impressao-3d/apoio` | Resumo A4 para imprimir e glossário |
+| Introdução à Impressão 3D: do modelo pronto à peça na mão | `/impressao-3d` · `/fatiador` · `/modelagem` · `/modelos` · `/apoio` |
 
-## Editar conteúdo
-Textos, links e listas: `src/data/oficina.ts`. Fotos: `public/images/real/`.
+## Estrutura
+
+```
+src/
+  data/site.ts            # professor, contato e catálogo de oficinas
+  components/             # visual compartilhado (Marca, Navbar, Footer, ui, motion)
+  pages/Inicio.tsx        # página inicial com o catálogo
+  oficinas/
+    impressao-3d/         # uma pasta por oficina
+      dados.ts            # textos, links, listas
+      Apresentacao.tsx …  # páginas da oficina
+      componentes/        # ilustrações e simulador do fatiador (three.js)
+      lib/                # cálculos puros + testes
+```
+
+### Nova oficina
+1. Crie `src/oficinas/<slug>/` com as páginas.
+2. Adicione as rotas em `src/App.tsx`.
+3. Adicione um item em `OFICINAS` (`src/data/site.ts`): ele aparece no catálogo, no menu e no rodapé.
 
 ## Rodar
 ```bash
 npm install
 npm run dev     # http://localhost:5174
-npm test        # geometria e estimativa
+npm test
 npm run build
 ```
 Push na `main` publica no GitHub Pages (`.github/workflows/deploy.yml`).

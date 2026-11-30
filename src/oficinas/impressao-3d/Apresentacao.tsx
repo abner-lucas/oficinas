@@ -2,10 +2,10 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Mail } from 'lucide-react';
-import { Cascata, CascataItem, MeandroVivo, Revelar, SecaoViva, TituloPalavras } from '../components/motion';
-import { Foto, Rotulo, TituloSecao } from '../components/ui';
-import { ChaveiroSvg, IlustracaoEtapa, ImpressoraCoreXY } from '../components/ilustracoes';
-import { APRENDIZADOS, CONTATO, CORES_PLA, ETAPAS, ICONES_TAG, PUBLICO, foto, type IconeTag } from '../data/oficina';
+import { Cascata, CascataItem, MeandroVivo, Revelar, SecaoViva, TituloPalavras } from '../../components/motion';
+import { Foto, Rotulo, TituloSecao } from '../../components/ui';
+import { ChaveiroSvg, IlustracaoEtapa, ImpressoraCoreXY } from './componentes/ilustracoes';
+import { APRENDIZADOS, CONTATO, CORES_PLA, ETAPAS, ICONES_TAG, PUBLICO, foto, type IconeTag } from './dados';
 
 const FAIXA = ['.STL', '.3MF', 'paquímetro digital', 'camada 0,20 mm', 'PLA a 210 °C', 'giroide 15%', 'CoreXY', 'texto em relevo', 'mesa PEI', 'canetas 3D', 'primeira camada'];
 
@@ -37,9 +37,9 @@ const Hero: React.FC = () => (
     <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.08fr_1fr]">
       <div className="min-w-0">
         <Rotulo>Oficina prática · aberta a estudantes, servidores e comunidade</Rotulo>
-        <h1 className="mt-5 text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
+        <h1 className="mt-5 text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold leading-[1] tracking-[-0.03em]">
           <TituloPalavras texto="Introdução à Impressão 3D:" />
-          <span className="acento block">
+          <span className="acento">
             <TituloPalavras texto="do modelo pronto à peça na sua mão." inicio={4} />
           </span>
         </h1>
@@ -62,18 +62,17 @@ const Hero: React.FC = () => (
           ))}
         </dl>
         <div className="wb-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '0.7s' }}>
-          <Link to="/oficinas/impressao-3d#reservar" className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">
+          <Link to="/impressao-3d#reservar" className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">
             Reservar minha vaga <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/oficinas/impressao-3d/fatiador" className="wb-btn wb-btn-dark h-13 px-6 text-[16px]">
+          <Link to="/impressao-3d/fatiador" className="wb-btn wb-btn-dark h-13 px-6 text-[16px]">
             Treinar no fatiador <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
 
       <div className="wb-rise relative min-w-0" style={{ animationDelay: '0.25s' }}>
-        <div className="wb-grid-bg relative overflow-hidden rounded-[28px] border border-wb-line p-6 sm:p-8">
-          <div className="wb-floor wb-floor-in" aria-hidden="true" />
+        <div className="wb-grid-bg relative overflow-hidden rounded-[24px] border-[1.5px] border-wb-ink p-6 sm:p-8">
           <ImpressoraCoreXY className="relative mx-auto w-full max-w-[440px]" />
           <p className="relative mt-3 text-center text-[13px] text-wb-ink-3">
             Numa CoreXY a mesa desce uma camada por vez e o cabeçote desenha cada fatia.
@@ -91,7 +90,7 @@ const Faixa: React.FC = () => (
         <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0 gap-10">
           {FAIXA.map((t) => (
             <li key={t} className="flex items-center gap-3 whitespace-nowrap font-key text-[14px] font-semibold text-wb-ink-2">
-              <span className="marajo-glifo text-wb-orange" aria-hidden="true" />
+              <span className="glifo text-wb-orange" aria-hidden="true" />
               {t}
             </li>
           ))}
@@ -142,9 +141,9 @@ const Roteiro: React.FC = () => {
   const escala = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
   return (
     <SecaoViva aria-labelledby="t-roteiro" className="px-3 py-3">
-      <div className="relative overflow-hidden rounded-[32px] bg-wb-ink px-4 py-20 text-white sm:px-8">
+      <div className="relative overflow-hidden quadro rounded-[28px] px-4 py-20 text-white sm:px-8">
         <div className="mx-auto max-w-[1240px]">
-          <p className="rotulo !text-white/70"><span className="marajo-glifo text-wb-orange" aria-hidden="true" />Roteiro da oficina</p>
+          <p className="rotulo !text-white/75"><span className="glifo text-wb-orange" aria-hidden="true" />Roteiro da oficina</p>
           <h2 id="t-roteiro" className="mt-4 max-w-3xl text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">
             <TituloPalavras texto="Quatro etapas, da vitrine até o chaveiro pronto." />
           </h2>
@@ -169,7 +168,7 @@ const Roteiro: React.FC = () => {
                       <ul className="mt-4 space-y-2">
                         {e.itens.map((it) => (
                           <li key={it} className="flex gap-3 text-[15px] leading-snug text-white/90">
-                            <span className="marajo-glifo mt-1 h-2.5 w-2.5" style={{ color: e.cor }} aria-hidden="true" />
+                            <span className="glifo mt-1 h-2.5 w-2.5" style={{ color: e.cor }} aria-hidden="true" />
                             {it}
                           </li>
                         ))}
@@ -255,7 +254,7 @@ const Leva: React.FC<{
               ))}
             </div>
           </fieldset>
-          <Link to={`/oficinas/impressao-3d/fatiador?texto=${encodeURIComponent(nome)}`} className="wb-btn wb-btn-dark h-12 px-5">
+          <Link to={`/impressao-3d/fatiador?texto=${encodeURIComponent(nome)}`} className="wb-btn wb-btn-dark h-12 px-5">
             Levar este nome para o simulador do fatiador <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -306,10 +305,10 @@ const Bancada: React.FC = () => (
 );
 
 const PAGINAS = [
-  { to: '/oficinas/impressao-3d/fatiador', t: 'Simulador de fatiador', d: 'Importe, deite, escale, grave o nome e veja camada por camada com estimativa de tempo e filamento.', cor: 'var(--wb-green)' },
-  { to: '/oficinas/impressao-3d/modelagem', t: 'Modelagem 3D', d: 'Baixar, adaptar ou modelar do zero; formatos de arquivo, escala em milímetros e o que torna uma peça boa para imprimir.', cor: 'var(--wb-blue)' },
-  { to: '/oficinas/impressao-3d/modelos', t: 'Onde achar modelos', d: 'MakerWorld, Printables, Thingiverse e Thangs, com termos de busca em inglês e checklist para iniciante.', cor: 'var(--wb-orange)' },
-  { to: '/oficinas/impressao-3d/apoio', t: 'Material de apoio', d: 'Glossário e resumo de uma página para imprimir e levar para a bancada.', cor: 'var(--wb-purple)' },
+  { to: '/impressao-3d/fatiador', t: 'Simulador de fatiador', d: 'Importe, deite, escale, grave o nome e veja camada por camada com estimativa de tempo e filamento.', cor: 'var(--wb-green)' },
+  { to: '/impressao-3d/modelagem', t: 'Modelagem 3D', d: 'Baixar, adaptar ou modelar do zero; formatos de arquivo, escala em milímetros e o que torna uma peça boa para imprimir.', cor: 'var(--wb-blue)' },
+  { to: '/impressao-3d/modelos', t: 'Onde achar modelos', d: 'MakerWorld, Printables, Thingiverse e Thangs, com termos de busca em inglês e checklist para iniciante.', cor: 'var(--wb-orange)' },
+  { to: '/impressao-3d/apoio', t: 'Material de apoio', d: 'Glossário e resumo de uma página para imprimir e levar para a bancada.', cor: 'var(--wb-purple)' },
 ];
 
 const Explorar: React.FC = () => (
@@ -319,7 +318,7 @@ const Explorar: React.FC = () => (
       <Cascata className="mt-10 grid gap-4 md:grid-cols-2">
         {PAGINAS.map((p, i) => (
           <CascataItem key={p.to}>
-            <Link to={p.to} className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-wb-line bg-white p-6 transition-[transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-wb-ink sm:p-8">
+            <Link to={p.to} className="group relative flex h-full flex-col overflow-hidden rounded-[18px] border-[1.5px] border-wb-ink bg-white p-6 transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[5px_5px_0_var(--wb-ink)] sm:p-8">
               <span className="font-key text-[12px] font-bold text-wb-ink-3">0{i + 2}</span>
               <span className="mt-2 text-[24px] font-extrabold tracking-tight">{p.t}</span>
               <span className="mt-2 flex-1 text-[15.5px] leading-relaxed text-wb-ink-2">{p.d}</span>
@@ -353,11 +352,11 @@ const Reservar: React.FC<{ nome: string }> = ({ nome }) => {
 
   return (
     <SecaoViva id="reservar" aria-labelledby="t-reservar" className="scroll-mt-20 px-3 pb-16 pt-3">
-      <div className="relative overflow-hidden rounded-[32px] bg-wb-orange px-4 py-16 text-wb-ink sm:px-8 sm:py-20">
+      <div className="relative overflow-hidden rounded-[28px] border-[1.5px] border-wb-ink bg-wb-orange px-4 py-16 text-wb-ink sm:px-8 sm:py-20">
         <div className="halftone pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[1fr_1.05fr]">
           <div>
-            <p className="rotulo !text-wb-ink"><span className="marajo-glifo text-wb-ink" aria-hidden="true" />Reserve sua vaga</p>
+            <p className="rotulo !text-wb-ink"><span className="glifo text-wb-ink" aria-hidden="true" />Reserve sua vaga</p>
             <h2 id="t-reservar" className="mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1] tracking-[-0.035em]">
               <TituloPalavras texto="Garanta o seu lugar na próxima turma." />
             </h2>
@@ -366,8 +365,7 @@ const Reservar: React.FC<{ nome: string }> = ({ nome }) => {
             </p>
             <p className="mt-6 text-[15px] font-semibold">
               <a href={`mailto:${CONTATO.email}`} className="underline underline-offset-4">{CONTATO.email}</a>
-              {' · '}
-              <a href={CONTATO.site} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">makermarajo.com</a>
+
             </p>
           </div>
           <form

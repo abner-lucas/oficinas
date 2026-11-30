@@ -1,22 +1,19 @@
 /**
  * Conteúdo editável da oficina. Troque textos, links e fotos aqui sem mexer nos componentes.
  */
-const BASE = import.meta.env.BASE_URL;
-export const foto = (nome: string) => `${BASE}images/real/${nome}.jpg`;
+import { SITE, midia } from '../../data/site';
 
-export const CONTATO = {
-  email: 'makermarajo@ifpa.edu.br',
-  site: 'https://makermarajo.com',
-  lab: 'Laboratório IFPA MAKER Marajó',
-  campus: 'IFPA Campus Breves',
-};
+export const foto = (nome: string) => midia(`images/real/${nome}.jpg`);
 
+export const CONTATO = { email: SITE.email, site: SITE.localSite, lab: SITE.local, campus: SITE.instituicao };
+
+/** Subpáginas desta oficina (menu secundário) */
 export const ROTAS = [
-  { to: '/oficinas/impressao-3d', rotulo: 'Apresentação', curto: 'Oficina' },
-  { to: '/oficinas/impressao-3d/fatiador', rotulo: 'Simulador de fatiador', curto: 'Fatiador' },
-  { to: '/oficinas/impressao-3d/modelagem', rotulo: 'Modelagem 3D', curto: 'Modelagem' },
-  { to: '/oficinas/impressao-3d/modelos', rotulo: 'Onde achar modelos', curto: 'Modelos' },
-  { to: '/oficinas/impressao-3d/apoio', rotulo: 'Material de apoio', curto: 'Apoio' },
+  { to: '/impressao-3d', rotulo: 'Apresentação', curto: 'Oficina' },
+  { to: '/impressao-3d/fatiador', rotulo: 'Simulador de fatiador', curto: 'Fatiador' },
+  { to: '/impressao-3d/modelagem', rotulo: 'Modelagem 3D', curto: 'Modelagem' },
+  { to: '/impressao-3d/modelos', rotulo: 'Onde achar modelos', curto: 'Modelos' },
+  { to: '/impressao-3d/apoio', rotulo: 'Material de apoio', curto: 'Apoio' },
 ] as const;
 
 export const PUBLICO = [
@@ -65,7 +62,7 @@ export const ETAPAS: Etapa[] = [
       'Medir objetos reais com o paquímetro digital para ter noção de escala',
     ],
     cor: 'var(--wb-blue)',
-    link: { to: '/oficinas/impressao-3d/modelos', texto: 'Guia de repositórios' },
+    link: { to: '/impressao-3d/modelos', texto: 'Guia de repositórios' },
   },
   {
     n: '03',
@@ -77,7 +74,7 @@ export const ETAPAS: Etapa[] = [
       'Altura de camada, paredes, preenchimento e suportes',
     ],
     cor: 'var(--wb-green)',
-    link: { to: '/oficinas/impressao-3d/fatiador', texto: 'Treinar no simulador' },
+    link: { to: '/impressao-3d/fatiador', texto: 'Treinar no simulador' },
   },
   {
     n: '04',

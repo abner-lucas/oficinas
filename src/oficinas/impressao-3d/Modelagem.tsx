@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { CabecalhoPagina, Dica, ProximaPagina, TituloSecao } from '../components/ui';
-import { Cascata, CascataItem, Revelar, SecaoViva } from '../components/motion';
-import { FERRAMENTAS, FORMATOS } from '../data/oficina';
+import { CabecalhoPagina, Dica, ProximaPagina, TituloSecao } from '../../components/ui';
+import { Cascata, CascataItem, Revelar, SecaoViva } from '../../components/motion';
+import { FERRAMENTAS, FORMATOS } from './dados';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 
@@ -21,7 +21,7 @@ export default function Modelagem() {
       <Escala />
       <BoaParaImprimir />
       <Ferramentas />
-      <ProximaPagina atual="/oficinas/impressao-3d/modelagem" />
+      <ProximaPagina atual="/impressao-3d/modelagem" />
     </>
   );
 }
@@ -80,9 +80,9 @@ const Caminhos: React.FC = () => (
 
 const Formatos: React.FC = () => (
   <SecaoViva aria-labelledby="t-formatos" className="px-3 py-3">
-    <div className="rounded-[32px] bg-wb-ink px-4 py-20 text-white sm:px-8">
+    <div className="quadro rounded-[28px] px-4 py-20 text-white sm:px-8">
       <div className="mx-auto max-w-[1240px]">
-        <p className="rotulo !text-white/70"><span className="marajo-glifo text-wb-blue" aria-hidden="true" />Formatos de arquivo</p>
+        <p className="rotulo !text-white/75"><span className="glifo text-wb-blue" aria-hidden="true" />Formatos de arquivo</p>
         <h2 id="t-formatos" className="mt-4 max-w-3xl text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">Do arquivo 3D ao arquivo da máquina.</h2>
         <Cascata as="ul" className="mt-10 divide-y divide-white/10 border-y border-white/10">
           {FORMATOS.map((f) => (

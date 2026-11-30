@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Search } from 'lucide-react';
-import { CabecalhoPagina, ProximaPagina, TituloSecao } from '../components/ui';
-import { Cascata, CascataItem, Revelar, SecaoViva } from '../components/motion';
-import { CHECKLIST, REPOSITORIOS, TERMOS } from '../data/oficina';
+import { CabecalhoPagina, ProximaPagina, TituloSecao } from '../../components/ui';
+import { Cascata, CascataItem, Revelar, SecaoViva } from '../../components/motion';
+import { CHECKLIST, REPOSITORIOS, TERMOS } from './dados';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 
@@ -39,7 +39,7 @@ export default function Modelos() {
                   <p className="text-[15.5px] font-semibold">{r.forte}</p>
                   <ul className="mt-3 flex-1 space-y-2 text-[14.5px] text-wb-ink-2">
                     {r.dicas.map((d) => (
-                      <li key={d} className="flex gap-2"><span className="marajo-glifo mt-1 h-2.5 w-2.5" style={{ color: r.cor }} aria-hidden="true" />{d}</li>
+                      <li key={d} className="flex gap-2"><span className="glifo mt-1 h-2.5 w-2.5" style={{ color: r.cor }} aria-hidden="true" />{d}</li>
                     ))}
                   </ul>
                   <a href={r.busca(busca || 'keychain')} target="_blank" rel="noopener noreferrer" className="wb-btn wb-btn-dark mt-5 h-11 px-4 text-[14.5px]">
@@ -54,7 +54,7 @@ export default function Modelos() {
 
       <Dicionario aoUsar={setBusca} />
       <Checklist />
-      <ProximaPagina atual="/oficinas/impressao-3d/modelos" />
+      <ProximaPagina atual="/impressao-3d/modelos" />
     </>
   );
 }
@@ -107,9 +107,9 @@ const Dicionario: React.FC<{ aoUsar: (t: string) => void }> = ({ aoUsar }) => {
   };
   return (
     <SecaoViva aria-labelledby="t-dic" className="px-3 py-3">
-      <div className="rounded-[32px] bg-wb-ink px-4 py-20 text-white sm:px-8">
+      <div className="quadro rounded-[28px] px-4 py-20 text-white sm:px-8">
         <div className="mx-auto max-w-[1240px]">
-          <p className="rotulo !text-white/70"><span className="marajo-glifo text-wb-orange" aria-hidden="true" />Dicionário de busca</p>
+          <p className="rotulo !text-white/75"><span className="glifo text-wb-orange" aria-hidden="true" />Dicionário de busca</p>
           <h2 id="t-dic" className="mt-4 max-w-3xl text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">Pense em português, busque em inglês.</h2>
           <Cascata as="ul" className="mt-10 grid grid-cols-1 gap-2 md:grid-cols-2">
             {TERMOS.map((t) => (

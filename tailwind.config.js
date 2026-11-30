@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Sistema tipográfico 100% sem serifa (Hanken Grotesk Variable)
-        brand: ['"Hanken Grotesk Variable"', 'system-ui', '-apple-system', 'sans-serif'],
-        ui: ['"Hanken Grotesk Variable"', 'system-ui', '-apple-system', 'sans-serif'],
+        // Bricolage Grotesque (títulos e texto) + JetBrains Mono (medidas)
+        brand: ['"Bricolage Grotesque Variable"', 'system-ui', '-apple-system', 'sans-serif'],
+        ui: ['"Bricolage Grotesque Variable"', 'system-ui', '-apple-system', 'sans-serif'],
         key: ['"JetBrains Mono Variable"', 'ui-monospace', 'system-ui', '-apple-system', 'sans-serif'],
       },
       spacing: {
@@ -23,6 +23,7 @@ export default {
           grid: 'var(--wb-grid)',
           axis: 'var(--wb-axis)',
           orange: 'var(--wb-orange)',
+          lime: 'var(--wb-lime)',
           blue: 'var(--wb-blue)',
           green: 'var(--wb-green)',
           red: 'var(--wb-red)',

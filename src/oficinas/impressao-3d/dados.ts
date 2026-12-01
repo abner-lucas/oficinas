@@ -199,17 +199,13 @@ export const GLOSSARIO = [
   { t: 'Extrusora', d: 'Mecanismo com engrenagens que empurra o filamento para dentro do bico.' },
   { t: 'Fatiador (slicer)', d: 'Programa que corta o modelo em camadas e gera o G-code para a impressora.' },
   { t: 'Filamento', d: 'O "fio" de plástico enrolado no carretel. O mais usado tem 1,75 mm de diâmetro.' },
-  { t: 'G-code', d: 'Lista de comandos (mover, aquecer, extrudar) que a impressora executa linha a linha.' },
   { t: 'Giroide (gyroid)', d: 'Padrão de preenchimento em ondas, resistente em todas as direções.' },
   { t: 'Mesa (bed)', d: 'Superfície aquecida onde a peça é construída. Na Centauri Carbon é uma chapa flexível magnética PEI.' },
   { t: 'Paquímetro', d: 'Instrumento de medida com precisão de centésimos de milímetro. Mede dimensões externas, internas e profundidade.' },
   { t: 'Parede / perímetro', d: 'Contorno externo de cada camada. Mais paredes = peça mais forte.' },
-  { t: 'PEI', d: 'Material da superfície da mesa. Segura bem o PLA quente e solta a peça quando esfria e a chapa é flexionada.' },
-  { t: 'PLA', d: 'Plástico feito de amido de milho, fácil de imprimir e o mais usado em escolas.' },
   { t: 'Preenchimento (infill)', d: 'Estrutura interna da peça. 15% já é suficiente para a maioria dos objetos decorativos.' },
   { t: 'Primeira camada', d: 'A camada que gruda na mesa. Se ela falhar, a peça toda falha.' },
   { t: 'Suporte', d: 'Estrutura temporária impressa embaixo dos balanços e removida depois.' },
-  { t: 'STL / 3MF', d: 'Formatos de arquivo 3D. O STL guarda só a forma; o 3MF guarda forma e configurações.' },
   { t: 'Texto em relevo', d: 'Letras que saltam da superfície da peça. No fatiador, dá para criar sem programa de modelagem.' },
 ];
 

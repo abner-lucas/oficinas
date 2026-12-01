@@ -6,6 +6,7 @@ import { Cascata, CascataItem, MeandroVivo, Revelar, SecaoViva, TituloPalavras }
 import { Foto, Rotulo, TituloSecao } from '../../components/ui';
 import { ChaveiroSvg, IlustracaoEtapa, ImpressoraCoreXY } from './componentes/ilustracoes';
 import { APRENDIZADOS, CONTATO, CORES_PLA, ETAPAS, ICONES_TAG, PUBLICO, foto, type IconeTag } from './dados';
+import { ComSiglas } from '../../components/Sigla';
 
 const FAIXA = ['.STL', '.3MF', 'paquímetro digital', 'camada 0,20 mm', 'PLA a 210 °C', 'giroide 15%', 'CoreXY', 'texto em relevo', 'mesa PEI', 'canetas 3D', 'primeira camada'];
 
@@ -50,7 +51,7 @@ const Hero: React.FC = () => (
           ].map(([v, l]) => (
             <div key={l} className="bg-white px-4 py-3.5">
               <dt className="sr-only">{l}</dt>
-              <dd className="font-key text-[19px] font-bold tracking-tight">{v}</dd>
+              <dd className="font-key text-[19px] font-bold tracking-tight"><ComSiglas>{v}</ComSiglas></dd>
               <dd className="text-[12.5px] text-wb-ink-3">{l}</dd>
             </div>
           ))}
@@ -105,7 +106,7 @@ const ParaQuem: React.FC = () => (
               <span className="font-key text-[13px] font-bold text-wb-ink-3">0{i + 1}</span>
               <span>
                 <span className="block text-[17px] font-bold">{p.titulo}</span>
-                <span className="mt-1 block text-[15px] leading-relaxed text-wb-ink-2">{p.texto}</span>
+                <span className="mt-1 block text-[15px] leading-relaxed text-wb-ink-2"><ComSiglas>{p.texto}</ComSiglas></span>
               </span>
             </CascataItem>
           ))}
@@ -119,7 +120,7 @@ const ParaQuem: React.FC = () => (
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-wb-ink text-wb-canvas">
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
               </span>
-              {a}
+              <ComSiglas>{a}</ComSiglas>
             </CascataItem>
           ))}
         </Cascata>
@@ -158,12 +159,12 @@ const Roteiro: React.FC = () => {
                   <div className="grid gap-6 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 sm:p-8 md:grid-cols-[1fr_200px]">
                     <div className="min-w-0">
                       <h3 className="text-[22px] font-bold tracking-tight sm:text-[26px]">{e.titulo}</h3>
-                      <p className="mt-2 text-[16px] leading-relaxed text-white/75">{e.resumo}</p>
+                      <p className="mt-2 text-[16px] leading-relaxed text-white/75"><ComSiglas>{e.resumo}</ComSiglas></p>
                       <ul className="mt-4 space-y-2">
                         {e.itens.map((it) => (
                           <li key={it} className="flex gap-3 text-[15px] leading-snug text-white/90">
                             <span className="glifo mt-1 h-2.5 w-2.5" style={{ color: e.cor }} aria-hidden="true" />
-                            {it}
+                            <ComSiglas>{it}</ComSiglas>
                           </li>
                         ))}
                       </ul>
@@ -315,7 +316,7 @@ const Explorar: React.FC = () => (
             <Link to={p.to} className="group relative flex h-full flex-col overflow-hidden rounded-[18px] border-[1.5px] border-wb-ink bg-white p-6 transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[5px_5px_0_var(--wb-ink)] sm:p-8">
               <span className="font-key text-[12px] font-bold text-wb-ink-3">0{i + 2}</span>
               <span className="mt-2 text-[24px] font-extrabold tracking-tight">{p.t}</span>
-              <span className="mt-2 flex-1 text-[15.5px] leading-relaxed text-wb-ink-2">{p.d}</span>
+              <span className="mt-2 flex-1 text-[15.5px] leading-relaxed text-wb-ink-2"><ComSiglas>{p.d}</ComSiglas></span>
               <span className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-bold">
                 Abrir
                 <span className="grid h-9 w-9 place-items-center rounded-full text-wb-ink transition-transform duration-500 ease-out-soft group-hover:-rotate-45" style={{ background: p.cor }}>

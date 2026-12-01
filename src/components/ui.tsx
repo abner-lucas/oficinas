@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { EASE, TituloPalavras } from './motion';
 import { OFICINAS } from '../data/site';
+import { ComSiglas } from './Sigla';
 
 /** Rótulo de seção: as camadas do glifo sobem e o texto é revelado da esquerda */
 export const Rotulo: React.FC<{ children: React.ReactNode; cor?: string; className?: string }> = ({ children, cor = 'var(--wb-orange)', className = '' }) => {
@@ -37,7 +38,7 @@ export const TituloSecao: React.FC<{ rotulo: string; titulo: string; texto?: Rea
     <h2 id={id} className="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">
       <TituloPalavras texto={titulo} />
     </h2>
-    {texto && <p className="mt-4 text-[17px] leading-relaxed text-wb-ink-2">{texto}</p>}
+    {texto && <p className="mt-4 text-[17px] leading-relaxed text-wb-ink-2">{typeof texto === 'string' ? <ComSiglas>{texto}</ComSiglas> : texto}</p>}
   </header>
 );
 
@@ -58,7 +59,7 @@ export const CabecalhoPagina: React.FC<{ rotulo: string; titulo: string; texto: 
         <h1 className="mt-5 text-[clamp(2.3rem,5.4vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.035em]">
           <TituloPalavras texto={titulo} />
         </h1>
-        <div className="wb-rise mt-6 max-w-[38rem] text-[17.5px] leading-relaxed text-wb-ink-2" style={{ animationDelay: '0.35s' }}>{texto}</div>
+        <div className="wb-rise mt-6 max-w-[38rem] text-[17.5px] leading-relaxed text-wb-ink-2" style={{ animationDelay: '0.35s' }}>{typeof texto === 'string' ? <ComSiglas>{texto}</ComSiglas> : texto}</div>
       </div>
       {lateral && <div className="wb-rise min-w-0" style={{ animationDelay: '0.2s' }}>{lateral}</div>}
     </div>
@@ -93,6 +94,6 @@ export const Dica: React.FC<{ titulo?: string; children: React.ReactNode; cor?: 
       <span aria-hidden="true" className="glifo" style={{ color: cor }} />
       {titulo}
     </p>
-    {children}
+    {typeof children === 'string' ? <ComSiglas>{children}</ComSiglas> : children}
   </div>
 );

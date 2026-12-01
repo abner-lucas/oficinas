@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Clock, Gift, Users } from 'lucide-react';
 import { Cascata, CascataItem, Revelar, SecaoViva, TituloPalavras } from '../components/motion';
 import { Rotulo, TituloSecao } from '../components/ui';
 import { OFICINAS, SITE } from '../data/site';
+import { ComSiglas } from '../components/Sigla';
 
 const PRINCIPIOS = [
   { n: '01', t: 'Mão na massa desde o começo', d: 'A explicação vem junto com a prática, na bancada. Pouco slide, muita peça na mão.' },
@@ -98,7 +99,7 @@ export const Inicio: React.FC = () => (
                   </svg>
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <p className="text-[16.5px] leading-relaxed text-wb-ink-2">{o.resumo}</p>
+                  <p className="text-[16.5px] leading-relaxed text-wb-ink-2"><ComSiglas>{o.resumo}</ComSiglas></p>
                   <dl className="mt-6 grid gap-3 sm:grid-cols-3">
                     {[
                       [Clock, 'Duração', o.duracao],
@@ -146,7 +147,7 @@ export const Inicio: React.FC = () => (
               <CascataItem key={p.n} className="bg-wb-ink p-6">
                 <span className="font-key text-[13px] font-bold text-wb-lime">{p.n}</span>
                 <p className="mt-6 text-[20px] font-bold leading-tight">{p.t}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/70">{p.d}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/70"><ComSiglas>{p.d}</ComSiglas></p>
               </CascataItem>
             ))}
           </Cascata>

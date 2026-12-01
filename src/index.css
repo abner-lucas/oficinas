@@ -316,3 +316,19 @@ input[type='range'].faixa::-moz-range-thumb { width: 18px; height: 18px; border-
 @keyframes guia-pulsa { 50% { box-shadow: 0 0 0 6px #d4ff3a, 0 0 0 8px #11161d; } }
 @keyframes fatiando { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
 @media (prefers-reduced-motion: reduce) { .guia-alvo { animation: none; } }
+
+/* ---------------- Siglas clicáveis ---------------- */
+.sigla {
+  display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: help;
+  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  text-decoration-color: var(--wb-orange);
+}
+.sigla abbr { text-decoration: none; }
+.sigla:hover, .sigla[aria-expanded='true'] { background: rgb(212 255 58 / 0.45); border-radius: 3px; }
+.sigla-balao {
+  position: fixed; z-index: 70; width: max-content; max-width: min(280px, calc(100vw - 24px));
+  padding: 10px 12px; border: 1.5px solid var(--wb-ink); border-radius: 12px; pointer-events: none;
+  background: var(--wb-paper); color: var(--wb-ink); box-shadow: 3px 3px 0 var(--wb-ink);
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+@media print { .sigla { text-decoration: none; } .sigla-balao { display: none; } }

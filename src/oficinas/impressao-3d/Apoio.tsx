@@ -3,6 +3,8 @@ import { Printer, Search } from 'lucide-react';
 import { CabecalhoPagina, ProximaPagina, TituloSecao } from '../../components/ui';
 import { Cascata, CascataItem, SecaoViva } from '../../components/motion';
 import { CONTATO, ETAPAS, GLOSSARIO, REPOSITORIOS } from './dados';
+import { ComSiglas, Sigla } from '../../components/Sigla';
+import { SIGLAS } from '../../data/siglas';
 
 const PARAMETROS = [
   ['Bico', '0,4 mm · ~210 °C (PLA)'],
@@ -28,6 +30,10 @@ export default function Apoio() {
     const f = filtro.trim().toLowerCase();
     return f ? GLOSSARIO.filter((g) => (g.t + g.d).toLowerCase().includes(f)) : GLOSSARIO;
   }, [filtro]);
+  const siglas = useMemo(() => {
+    const f = filtro.trim().toLowerCase();
+    return f ? SIGLAS.filter((s) => (s.sigla + s.extenso + s.explica).toLowerCase().includes(f)) : SIGLAS;
+  }, [filtro]);
 
   return (
     <>
@@ -37,7 +43,7 @@ export default function Apoio() {
           titulo="Resumo de bancada e glossário."
           texto={
             <>
-              Uma folha A4 para imprimir e deixar ao lado da impressora, com os passos, os ajustes padrão e o que observar na primeira camada.
+              Uma folha <Sigla s="A4" /> para imprimir e deixar ao lado da impressora, com os passos, os ajustes padrão e o que observar na primeira camada.
               <button type="button" onClick={() => print()} className="wb-btn wb-btn-dark mt-6 flex h-12 px-5">
                 <Printer className="h-4 w-4" /> Imprimir resumo A4
               </button>
@@ -64,7 +70,7 @@ export default function Apoio() {
               <li key={e.n} className="sem-quebra rounded-lg border border-wb-line p-3">
                 <p className="font-key text-[11px] font-bold text-wb-ink-3">{e.n}</p>
                 <p className="text-[14.5px] font-bold">{e.titulo}</p>
-                <p className="text-[13px] leading-snug text-wb-ink-2">{e.resumo}</p>
+                <p className="text-[13px] leading-snug text-wb-ink-2"><ComSiglas>{e.resumo}</ComSiglas></p>
               </li>
             ))}
           </ol>
@@ -76,8 +82,8 @@ export default function Apoio() {
                 <tbody>
                   {PARAMETROS.map(([k, v]) => (
                     <tr key={k} className="border-b border-wb-line">
-                      <th scope="row" className="py-1.5 pr-3 text-left font-semibold">{k}</th>
-                      <td className="py-1.5 font-key">{v}</td>
+                      <th scope="row" className="py-1.5 pr-3 text-left font-semibold"><ComSiglas>{k}</ComSiglas></th>
+                      <td className="py-1.5 font-key"><ComSiglas>{v}</ComSiglas></td>
                     </tr>
                   ))}
                 </tbody>
@@ -89,7 +95,7 @@ export default function Apoio() {
               <h3 className="text-[15px] font-extrabold">Olhe a primeira camada</h3>
               <ul className="mt-2 space-y-1.5 text-[13.5px] leading-snug">
                 {PRIMEIRA_CAMADA.map((p) => (
-                  <li key={p} className="flex gap-2"><span aria-hidden="true">□</span>{p}</li>
+                  <li key={p} className="flex gap-2"><span aria-hidden="true">□</span><span><ComSiglas>{p}</ComSiglas></span></li>
                 ))}
               </ul>
               <h3 className="mt-5 text-[15px] font-extrabold">Onde achar modelos</h3>
@@ -107,22 +113,41 @@ export default function Apoio() {
 
       <SecaoViva aria-labelledby="t-glossario" className="no-print px-4 py-20 sm:px-8">
         <div className="mx-auto max-w-[1240px]">
-          <TituloSecao id="t-glossario" rotulo="Glossário" titulo="As palavras que você vai ouvir na bancada." cor="var(--wb-purple)" />
+          <TituloSecao id="t-glossario" rotulo="Glossário" titulo="As siglas e palavras que você vai ouvir na bancada." texto="Nas páginas, toda sigla sublinhada com pontinhos mostra o significado ao passar o mouse ou tocar." cor="var(--wb-purple)" />
           <label className="mt-8 flex max-w-md items-center gap-3 rounded-2xl border border-wb-line bg-white px-4 focus-within:border-wb-orange">
             <Search className="h-5 w-5 text-wb-ink-3" />
             <span className="sr-only">Filtrar glossário</span>
-            <input value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="Filtrar: camada, PEI, suporte…" className="h-12 w-full bg-transparent outline-none" />
+            <input value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="Filtrar: camada, STL, suporte…" className="h-12 w-full bg-transparent outline-none" />
           </label>
-          <p className="sr-only" aria-live="polite">{lista.length} termos</p>
-          <Cascata as="ul" className="mt-6 grid gap-x-10 md:grid-cols-2" key={filtro ? 'f' : 'todos'}>
+          <p className="sr-only" aria-live="polite">{siglas.length} siglas e {lista.length} termos</p>
+
+          {siglas.length > 0 && (
+            <>
+              <h3 id="siglas" className="mt-10 scroll-mt-24 text-[22px] font-extrabold tracking-tight">Siglas</h3>
+              <Cascata as="ul" className="mt-3 grid gap-x-10 md:grid-cols-2" key={filtro ? 'sf' : 'stodas'}>
+                {siglas.map((s) => (
+                  <CascataItem as="li" key={s.sigla} className="flex gap-4 border-b border-wb-line py-4">
+                    <span className="grid h-10 min-w-[3.75rem] shrink-0 place-items-center rounded-lg border-[1.5px] border-wb-ink bg-white px-2 font-key text-[13px] font-bold">{s.sigla}</span>
+                    <span className="min-w-0">
+                      <span className="block text-[16px] font-bold leading-snug">{s.extenso}</span>
+                      <span className="mt-1 block text-[14.5px] leading-relaxed text-wb-ink-2">{s.explica}</span>
+                    </span>
+                  </CascataItem>
+                ))}
+              </Cascata>
+            </>
+          )}
+
+          {lista.length > 0 && <h3 className="mt-12 text-[22px] font-extrabold tracking-tight">Termos</h3>}
+          <Cascata as="ul" className="mt-3 grid gap-x-10 md:grid-cols-2" key={filtro ? 'f' : 'todos'}>
             {lista.map((g) => (
               <CascataItem as="li" key={g.t} className="border-b border-wb-line py-4">
                 <p className="text-[17px] font-bold">{g.t}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-wb-ink-2">{g.d}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-wb-ink-2"><ComSiglas>{g.d}</ComSiglas></p>
               </CascataItem>
             ))}
           </Cascata>
-          {!lista.length && <p className="mt-6 text-wb-ink-3">Nenhum termo encontrado.</p>}
+          {!lista.length && !siglas.length && <p className="mt-6 text-wb-ink-3">Nenhum termo encontrado.</p>}
         </div>
       </SecaoViva>
 

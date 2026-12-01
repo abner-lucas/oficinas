@@ -15,6 +15,7 @@ import { estimar, formatarTempo } from './lib/estimativa';
 import { CabecalhoPagina, Dica, ProximaPagina, TituloSecao } from '../../components/ui';
 import { Cascata, CascataItem, SecaoViva } from '../../components/motion';
 import { CORES_PLA, FATIADORES } from './dados';
+import { ComSiglas } from '../../components/Sigla';
 
 /* ------------------------------------------------------------------
    Referências tiradas do ElegooSlicer 1.3 instalado no laboratório:
@@ -348,7 +349,7 @@ export default function Fatiador() {
                 {concluido[p.id] && <span className="grid h-6 w-6 place-items-center rounded-full bg-wb-green text-white"><Check className="h-4 w-4" strokeWidth={3} /></span>}
                 {p.titulo}
               </p>
-              <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-wb-ink-2" aria-live="polite">{p.texto}</p>
+              <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-wb-ink-2" aria-live="polite"><ComSiglas>{p.texto}</ComSiglas></p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {['impressora', 'enviar'].includes(p.id) && !concluido[p.id] && (
@@ -774,7 +775,7 @@ export default function Fatiador() {
               <CascataItem key={t} className="wb-panel p-5">
                 <p className="text-[13px] text-wb-ink-3">{t}</p>
                 <p className="mt-1 font-key text-[20px] font-bold">{v}</p>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-wb-ink-2">{d}</p>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-wb-ink-2"><ComSiglas>{d}</ComSiglas></p>
               </CascataItem>
             ))}
           </Cascata>

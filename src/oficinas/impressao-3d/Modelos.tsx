@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Copy, Search } from 'lucide-react';
 import { CabecalhoPagina, ProximaPagina, TituloSecao } from '../../components/ui';
 import { Cascata, CascataItem, Revelar, SecaoViva } from '../../components/motion';
 import { CHECKLIST, REPOSITORIOS, TERMOS } from './dados';
+import { ComSiglas } from '../../components/Sigla';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 
@@ -36,10 +37,10 @@ export default function Modelos() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-[15.5px] font-semibold">{r.forte}</p>
+                  <p className="text-[15.5px] font-semibold"><ComSiglas>{r.forte}</ComSiglas></p>
                   <ul className="mt-3 flex-1 space-y-2 text-[14.5px] text-wb-ink-2">
                     {r.dicas.map((d) => (
-                      <li key={d} className="flex gap-2"><span className="glifo mt-1 h-2.5 w-2.5" style={{ color: r.cor }} aria-hidden="true" />{d}</li>
+                      <li key={d} className="flex gap-2"><span className="glifo mt-1 h-2.5 w-2.5" style={{ color: r.cor }} aria-hidden="true" /><span><ComSiglas>{d}</ComSiglas></span></li>
                     ))}
                   </ul>
                   <a href={r.busca(busca || 'keychain')} target="_blank" rel="noopener noreferrer" className="wb-btn wb-btn-dark mt-5 h-11 px-4 text-[14.5px]">
@@ -179,8 +180,8 @@ const Checklist: React.FC = () => {
                     {on && <Check className="h-4 w-4" strokeWidth={3} />}
                   </span>
                   <span>
-                    <span className="block text-[16px] font-bold">{c.texto}</span>
-                    <span className="block text-[14px] text-wb-ink-2">{c.porque}</span>
+                    <span className="block text-[16px] font-bold"><ComSiglas>{c.texto}</ComSiglas></span>
+                    <span className="block text-[14px] text-wb-ink-2"><ComSiglas>{c.porque}</ComSiglas></span>
                   </span>
                 </label>
               </CascataItem>

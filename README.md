@@ -15,6 +15,7 @@ Site: https://abner-lucas.github.io/oficinas/
 ```
 src/
   data/site.ts            # professor, contato e catálogo de oficinas
+  data/siglas.ts          # siglas: marcação clicável no texto + glossário
   components/             # visual compartilhado (Marca, Navbar, Footer, ui, motion)
   pages/Inicio.tsx        # página inicial com o catálogo
   oficinas/

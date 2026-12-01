@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { CabecalhoPagina, Dica, ProximaPagina, TituloSecao } from '../../components/ui';
 import { Cascata, CascataItem, Revelar, SecaoViva } from '../../components/motion';
 import { FERRAMENTAS, FORMATOS } from './dados';
+import { ComSiglas, Sigla } from '../../components/Sigla';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 
@@ -66,10 +67,10 @@ const Caminhos: React.FC = () => (
               </span>
             </div>
             <h3 className="mt-4 text-[24px] font-extrabold tracking-tight">{c.t}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-wb-ink-2">{c.q}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-wb-ink-2"><ComSiglas>{c.q}</ComSiglas></p>
             <dl className="mt-5 space-y-3 border-t border-wb-line pt-4 text-[14.5px]">
-              <div><dt className="font-bold">Exemplos</dt><dd className="text-wb-ink-2">{c.ex}</dd></div>
-              <div><dt className="font-bold">Como fazer</dt><dd className="text-wb-ink-2">{c.fazer}</dd></div>
+              <div><dt className="font-bold">Exemplos</dt><dd className="text-wb-ink-2"><ComSiglas>{c.ex}</ComSiglas></dd></div>
+              <div><dt className="font-bold">Como fazer</dt><dd className="text-wb-ink-2"><ComSiglas>{c.fazer}</ComSiglas></dd></div>
             </dl>
           </CascataItem>
         ))}
@@ -87,13 +88,13 @@ const Formatos: React.FC = () => (
         <Cascata as="ul" className="mt-10 divide-y divide-white/10 border-y border-white/10">
           {FORMATOS.map((f) => (
             <CascataItem as="li" key={f.ext} className="grid gap-2 py-5 md:grid-cols-[150px_1fr_1fr] md:items-baseline md:gap-8">
-              <span className="font-key text-[26px] font-bold" style={{ color: f.cor }}>{f.ext}</span>
-              <span className="text-[16px] leading-relaxed text-white/90">{f.o}</span>
-              <span className="text-[14.5px] text-white/60">{f.quando}</span>
+              <span className="font-key text-[26px] font-bold" style={{ color: f.cor }}><Sigla s={f.ext.replace('.', '').replace('GCODE', 'G-code').replace(/^gcode$/, 'G-code')}>{f.ext}</Sigla></span>
+              <span className="text-[16px] leading-relaxed text-white/90"><ComSiglas>{f.o}</ComSiglas></span>
+              <span className="text-[14.5px] text-white/60"><ComSiglas>{f.quando}</ComSiglas></span>
             </CascataItem>
           ))}
         </Cascata>
-        <p className="mt-6 max-w-2xl text-[15px] text-white/70">Fluxo: <span className="font-key text-white">.STEP / Tinkercad → .STL ou .3MF → fatiador → .gcode → impressora</span></p>
+        <p className="mt-6 max-w-2xl text-[15px] text-white/70">Fluxo: <span className="font-key text-white">.<Sigla s="STEP" /> / Tinkercad → .<Sigla s="STL" /> ou .<Sigla s="3MF" /> → fatiador → <Sigla s="G-code">.gcode</Sigla> → impressora</span></p>
       </div>
     </div>
   </SecaoViva>
@@ -274,7 +275,7 @@ const Ferramentas: React.FC = () => (
               <span>
                 <span className="text-[12px] font-semibold text-wb-ink-3">{f.nivel}</span>
                 <span className="block text-[19px] font-bold">{f.nome}</span>
-                <span className="mt-1 block text-[14.5px] text-wb-ink-2">{f.texto}</span>
+                <span className="mt-1 block text-[14.5px] text-wb-ink-2"><ComSiglas>{f.texto}</ComSiglas></span>
               </span>
               <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>

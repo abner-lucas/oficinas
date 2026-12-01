@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import type { IconeTag } from '../dados';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
@@ -11,11 +11,36 @@ const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 export const ImpressoraCoreXY: React.FC<{ cor?: string; className?: string }> = ({ cor = '#FF6B35', className }) => {
   const reduzir = useReducedMotion();
   const [ciclo, setCiclo] = useState(0);
+  const cabecoteX = useMotionValue(0);
+  const filamentoD = useTransform(cabecoteX, (dx) => {
+    const p = dx / 118;
+    const c1x = 266 + 14 * p;
+    const c1y = 28 - 10 * p;
+    const c2x = 152 + 72 * p;
+    const c2y = 24 - 10 * p;
+    const ex = 93 + dx;
+    return `M296 62 C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} 53`;
+  });
+
   useEffect(() => {
     if (reduzir) return;
     const id = setInterval(() => setCiclo((c) => c + 1), 16500);
     return () => clearInterval(id);
   }, [reduzir]);
+
+  useEffect(() => {
+    if (reduzir) {
+      cabecoteX.set(0);
+      return;
+    }
+    const ctrl = animate(cabecoteX, [0, 118, 0], {
+      duration: 1.5,
+      ease: 'easeInOut',
+      repeat: Infinity,
+    });
+    return () => ctrl.stop();
+  }, [reduzir, cabecoteX]);
+
   const camadas = 12;
   return (
     <svg viewBox="0 0 360 330" className={className} role="img" aria-label="Desenho de uma impressora 3D CoreXY imprimindo um chaveiro camada por camada">
@@ -40,17 +65,16 @@ export const ImpressoraCoreXY: React.FC<{ cor?: string; className?: string }> = 
       <rect x="20" y="278" width="262" height="32" rx="0" fill="#141816" />
       <circle className="led" cx="262" cy="294" r="4" fill="#1E8E3E" />
       <text x="36" y="298" fontSize="10" fontFamily={MONO} fill="#9aa39e">CoreXY · 256 mm³</text>
-      {/* Trilho e cabeçote */}
+      {/* Trilho, filamento e cabeçote */}
       <rect x="40" y="62" width="222" height="7" rx="3" fill="#4b5350" />
-      <g className="cabecote" style={{ transformBox: 'view-box' }}>
+      <motion.path d={filamentoD} fill="none" stroke={cor} strokeWidth="2" opacity="0.7" />
+      <motion.g style={{ x: cabecoteX }}>
         <path d="M70 52h46v32l-8 10h-30l-8-10z" fill="#e8e5de" />
         <rect x="74" y="58" width="38" height="5" rx="2" fill={cor} />
         <path d="M89 94h8l-4 8z" fill="#c9a227" />
         <line x1="93" y1="102" x2="93" y2="116" stroke={cor} strokeWidth="3" className="fio-quente" />
         <text x="93" y="47" textAnchor="middle" fontSize="9" fontFamily={MONO} fill="#FF8A5C">210 °C</text>
-      </g>
-      {/* Filamento até o cabeçote */}
-      <path d="M296 62 C270 30 160 28 100 54" fill="none" stroke={cor} strokeWidth="2" opacity="0.7" />
+      </motion.g>
       {/* Mesa + peça: descem juntas */}
       <g key={ciclo} className={reduzir ? '' : 'mesa-desce'}>
         {Array.from({ length: camadas }, (_, i) => (

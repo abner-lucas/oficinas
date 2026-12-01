@@ -83,7 +83,7 @@ export const Inicio: React.FC = () => (
     <SecaoViva id="oficinas" aria-labelledby="t-oficinas" className="scroll-mt-20 px-4 py-20 sm:px-8">
       <div className="mx-auto max-w-[1240px]">
         <TituloSecao id="t-oficinas" rotulo={`nº ${String(OFICINAS.length).padStart(2, '0')} · oficinas abertas`} titulo="Escolha a sua oficina." texto="Cada oficina tem página própria com roteiro, simuladores e material de apoio." />
-        <Cascata className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <Cascata className="mt-10 grid gap-6 lg:grid-cols-[repeat(auto-fit,minmax(480px,1fr))]">
           {OFICINAS.map((o, i) => (
             <CascataItem key={o.slug}>
               <article className="wb-panel wb-panel-hover group relative flex h-full flex-col overflow-hidden">
@@ -130,18 +130,6 @@ export const Inicio: React.FC = () => (
               </article>
             </CascataItem>
           ))}
-          <CascataItem>
-            <div className="flex h-full min-h-[260px] flex-col justify-between rounded-[14px] border-[1.5px] border-dashed border-wb-ink-3 p-6 sm:p-8">
-              <div>
-                <p className="rotulo"><span className="glifo text-wb-ink-3" aria-hidden="true" />próxima oficina</p>
-                <p className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight text-wb-ink-2">Novas oficinas entram aqui.</p>
-                <p className="mt-2 text-[15px] text-wb-ink-3">Quer sugerir um tema ou levar uma oficina para a sua turma?</p>
-              </div>
-              <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Sugestão de oficina')}`} className="wb-btn mt-6 h-12 self-start bg-white px-5">
-                Sugerir uma oficina <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-          </CascataItem>
         </Cascata>
       </div>
     </SecaoViva>
@@ -173,7 +161,7 @@ export const Inicio: React.FC = () => (
           <h2 id="t-local" className="mt-4 text-[clamp(1.7rem,3.4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
             {SITE.local}, {SITE.instituicao}.
           </h2>
-          <p className="mt-3 max-w-2xl text-[16.5px] text-wb-ink-2">Equipamentos de verdade, na bancada, com turmas pequenas. Quer levar uma oficina para a sua turma? Fale por e-mail.</p>
+          <p className="mt-3 max-w-2xl text-[16.5px] text-wb-ink-2">Equipamentos de verdade, na bancada, com turmas pequenas.</p>
         </div>
         <a href={`mailto:${SITE.email}`} className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">{SITE.email}</a>
       </Revelar>

@@ -8,7 +8,7 @@ Site: https://abner-lucas.github.io/oficinas/
 
 | Oficina | Rotas |
 |---|---|
-| Introdução à Impressão 3D: do modelo pronto à peça na mão | `/impressao-3d` · `/fatiador` · `/modelagem` · `/modelos` · `/apoio` |
+| Introdução à Impressão 3D | `/impressao-3d` · `/fatiador` · `/modelagem` · `/modelos` · `/apoio` |
 
 ## Estrutura
 

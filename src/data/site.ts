@@ -19,7 +19,7 @@ export const SITE = {
 export type OficinaResumo = {
   slug: string;
   titulo: string;
-  subtitulo: string;
+  subtitulo?: string;
   resumo: string;
   cor: string; // cor de destaque da oficina
   duracao: string;
@@ -32,7 +32,6 @@ export const OFICINAS: OficinaResumo[] = [
   {
     slug: 'impressao-3d',
     titulo: 'Introdução à Impressão 3D',
-    subtitulo: 'Do modelo pronto à peça na mão',
     resumo:
       'Buscar modelos prontos, conferir medidas, preparar e personalizar no fatiador e imprimir. Sem precisar modelar do zero.',
     cor: '#FF5A36',

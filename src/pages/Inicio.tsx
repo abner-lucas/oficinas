@@ -90,7 +90,7 @@ export const Inicio: React.FC = () => (
                 <div className="quadro relative flex items-end justify-between gap-4 px-6 pb-6 pt-10 sm:px-8">
                   <span aria-hidden="true" className="absolute right-6 top-5 font-key text-[12px] text-white/60">oficina {String(i + 1).padStart(2, '0')}</span>
                   <div>
-                    <p className="font-key text-[12.5px]" style={{ color: o.cor }}>{o.subtitulo}</p>
+                    {o.subtitulo && <p className="font-key text-[12.5px]" style={{ color: o.cor }}>{o.subtitulo}</p>}
                     <h3 className="mt-1 text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-[1] tracking-[-0.035em]">{o.titulo}</h3>
                   </div>
                   <svg viewBox="0 0 60 60" className="h-16 w-16 shrink-0" aria-hidden="true">

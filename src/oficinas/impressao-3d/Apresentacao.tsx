@@ -35,10 +35,7 @@ const Hero: React.FC = () => (
       <div className="min-w-0">
         <Rotulo>Oficina prática · aberta a estudantes, servidores e comunidade</Rotulo>
         <h1 className="mt-5 text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold leading-[1] tracking-[-0.03em]">
-          <TituloPalavras texto="Introdução à Impressão 3D:" />
-          <span className="acento">
-            <TituloPalavras texto="do modelo pronto à peça na sua mão." inicio={4} />
-          </span>
+          <TituloPalavras texto="Introdução à Impressão 3D" />
         </h1>
         <p className="wb-rise mt-6 max-w-[36rem] text-[18px] leading-relaxed text-wb-ink-2" style={{ animationDelay: '0.4s' }}>
           Você não precisa saber modelar em 3D. Na oficina você aprende onde baixar milhares de projetos prontos, confere as medidas com o paquímetro,

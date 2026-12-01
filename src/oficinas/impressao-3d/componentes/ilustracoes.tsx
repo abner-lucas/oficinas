@@ -1,104 +1,142 @@
-import React, { useEffect, useState } from 'react';
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { ALT_CAMADA, BICO_Y, ESTADO_FINAL, estadoEm, type Estado } from '../lib/impressoraAnim';
 import type { IconeTag } from '../dados';
 
 const MONO = "'JetBrains Mono Variable', ui-monospace, monospace";
 
 /**
- * Impressora CoreXY em corte frontal: o cabeçote corre em X no alto,
- * a mesa desce uma camada por vez e a peça cresce (como na Centauri Carbon).
+ * Impressora CoreXY em corte frontal, guiada pela linha do tempo de lib/impressoraAnim:
+ * o bico deposita o fio onde passa, desloca sem extrudir entre blocos, a mesa desce
+ * uma camada por vez, o tubo acompanha o cabeçote e o carretel gira com o consumo.
  */
 export const ImpressoraCoreXY: React.FC<{ cor?: string; className?: string }> = ({ cor = '#FF6B35', className }) => {
   const reduzir = useReducedMotion();
-  const [ciclo, setCiclo] = useState(0);
-  const cabecoteX = useMotionValue(0);
-  const filamentoD = useTransform(cabecoteX, (dx) => {
-    const p = dx / 118;
-    const c1x = 266 + 14 * p;
-    const c1y = 28 - 10 * p;
-    const c2x = 152 + 72 * p;
-    const c2y = 24 - 10 * p;
-    const ex = 93 + dx;
-    return `M296 62 C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} 53`;
-  });
+  const ref = useRef<SVGSVGElement>(null);
+  const [e, setE] = useState<Estado>(() => (reduzir ? ESTADO_FINAL() : estadoEm(0)));
 
   useEffect(() => {
-    if (reduzir) return;
-    const id = setInterval(() => setCiclo((c) => c + 1), 16500);
-    return () => clearInterval(id);
+    if (reduzir) return setE(ESTADO_FINAL());
+    let raf = 0, visivel = true, inicio = performance.now(), pausadoEm = 0;
+    const laco = (agora: number) => {
+      setE(estadoEm((agora - inicio) / 1000));
+      raf = requestAnimationFrame(laco);
+    };
+    // Pausa fora da tela sem pular a impressão para frente
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !visivel) {
+        inicio += performance.now() - pausadoEm;
+        raf = requestAnimationFrame(laco);
+      } else if (!en.isIntersecting && visivel) {
+        pausadoEm = performance.now();
+        cancelAnimationFrame(raf);
+      }
+      visivel = en.isIntersecting;
+    });
+    io.observe(ref.current!);
+    raf = requestAnimationFrame(laco);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, [reduzir]);
 
-  useEffect(() => {
-    if (reduzir) {
-      cabecoteX.set(0);
-      return;
-    }
-    const ctrl = animate(cabecoteX, [0, 118, 0], {
-      duration: 1.5,
-      ease: 'easeInOut',
-      repeat: Infinity,
-    });
-    return () => ctrl.stop();
-  }, [reduzir, cabecoteX]);
+  const x = e.cabecoteX;
+  const giro = (e.consumido * 2.2) % 360; // carretel gira conforme o fio é puxado
+  // Tubo: sai do carretel, entra no topo do gabinete e desce até o cabeçote com folga
+  const tubo = `M300 66 C292 36 284 30 270 34 C${(270 + x) / 2 + 20} 30 ${x + 26} 30 ${x} 50`;
+  const atual = e.depositado.findLastIndex((c) => c.length);
 
-  const camadas = 12;
   return (
-    <svg viewBox="0 0 360 330" className={className} role="img" aria-label="Desenho de uma impressora 3D CoreXY imprimindo um chaveiro camada por camada">
+    <svg ref={ref} viewBox="0 0 360 330" className={className} role="img" aria-label="Desenho animado de uma impressora 3D CoreXY: o bico deposita o filamento camada por camada enquanto a mesa desce">
       <defs>
-        <linearGradient id="vidro" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0.05" />
+        <linearGradient id="quente" x1="0" x2="1">
+          <stop offset="0" stopColor={cor} stopOpacity="0" />
+          <stop offset="1" stopColor="#ffe2a8" />
         </linearGradient>
+        <clipPath id="interior">
+          <rect x="32" y="40" width="238" height="232" rx="6" />
+        </clipPath>
       </defs>
-      {/* Carretel lateral */}
+
+      {/* Carretel: gira puxado pelo fio */}
       <g transform="translate(318 70)">
         <circle r="30" fill="#2a2f2d" />
-        <circle r="24" fill={cor} />
-        <circle r="24" fill="none" stroke="#000" strokeOpacity="0.15" strokeDasharray="2 3" />
-        <circle r="7" fill="#e2dfd7" />
+        <g transform={`rotate(${-giro})`}>
+          <circle r="24" fill={cor} />
+          {[0, 60, 120, 180, 240, 300].map((a) => (
+            <line key={a} x1="9" y1="0" x2="23" y2="0" stroke="#000" strokeOpacity="0.18" strokeWidth="1.4" transform={`rotate(${a})`} />
+          ))}
+          <circle r="7" fill="#e2dfd7" />
+          <circle cx="0" cy="-3" r="1.6" fill="#9aa39e" />
+        </g>
         <text y="48" textAnchor="middle" fontSize="9" fontFamily={MONO} fill="#3F4743">PLA 1,75</text>
       </g>
+
       {/* Gabinete */}
       <rect x="20" y="20" width="262" height="290" rx="14" fill="#1d2120" />
       <rect x="32" y="40" width="238" height="232" rx="6" fill="#262b29" />
-      <rect x="32" y="40" width="238" height="232" rx="6" fill="url(#vidro)" opacity="0.25" />
-      <rect x="20" y="278" width="262" height="32" rx="0" fill="#141816" />
+      <rect x="20" y="278" width="262" height="32" fill="#141816" />
       <circle className="led" cx="262" cy="294" r="4" fill="#1E8E3E" />
       <text x="36" y="298" fontSize="10" fontFamily={MONO} fill="#9aa39e">CoreXY · 256 mm³</text>
-      {/* Trilho, filamento e cabeçote */}
-      <rect x="40" y="62" width="222" height="7" rx="3" fill="#4b5350" />
-      <motion.path d={filamentoD} fill="none" stroke={cor} strokeWidth="2" opacity="0.7" />
-      <motion.g style={{ x: cabecoteX }}>
-        <path d="M70 52h46v32l-8 10h-30l-8-10z" fill="#e8e5de" />
-        <rect x="74" y="58" width="38" height="5" rx="2" fill={cor} />
-        <path d="M89 94h8l-4 8z" fill="#c9a227" />
-        <line x1="93" y1="102" x2="93" y2="116" stroke={cor} strokeWidth="3" className="fio-quente" />
-        <text x="93" y="47" textAnchor="middle" fontSize="9" fontFamily={MONO} fill="#FF8A5C">210 °C</text>
-      </motion.g>
-      {/* Mesa + peça: descem juntas */}
-      <g key={ciclo} className={reduzir ? '' : 'mesa-desce'}>
-        {Array.from({ length: camadas }, (_, i) => (
-          <rect
-            key={i}
-            x="78"
-            y={116 - i * 3 + 2}
-            width="150"
-            height="3"
-            rx="1"
-            fill={cor}
-            opacity={0.78 + (i % 2) * 0.22}
-            className={reduzir ? '' : 'camada-svg'}
-            style={reduzir ? undefined : { animationDelay: `${i * 1.2}s` }}
-          />
-        ))}
-        <rect x="50" y="121" width="202" height="9" rx="2" fill="#c4b49a" />
-        <rect x="50" y="121" width="202" height="3" fill="#d9cbb2" />
-        <rect x="60" y="130" width="182" height="8" fill="#3a403e" />
-        <text x="151" y="152" textAnchor="middle" fontSize="9" fontFamily={MONO} fill="#9aa39e">mesa PEI · 60 °C</text>
+
+      <g clipPath="url(#interior)">
+        {/* Fusos de Z */}
+        <line x1="44" y1="70" x2="44" y2="272" stroke="#4b5350" strokeWidth="3" />
+        <line x1="258" y1="70" x2="258" y2="272" stroke="#4b5350" strokeWidth="3" />
+        <line x1="44" y1="70" x2="44" y2="272" stroke="#6b7370" strokeWidth="1" strokeDasharray="1 3" />
+        <line x1="258" y1="70" x2="258" y2="272" stroke="#6b7370" strokeWidth="1" strokeDasharray="1 3" />
+
+        {/* Mesa + peça (descem juntas) */}
+        <g transform={`translate(0 ${e.mesaY})`}>
+          <g opacity={e.pecaOpacidade}>
+            {e.depositado.map((trechos, c) =>
+              trechos.map(([a, b], k) => (
+                <rect key={`${c}-${k}`} x={a} y={-(c + 1) * ALT_CAMADA} width={Math.max(0, b - a)} height={ALT_CAMADA - 0.5} rx="1.6" fill={cor} opacity={c % 2 ? 0.86 : 1} />
+              ))
+            )}
+            {/* Fio recém-saído do bico ainda quente */}
+            {e.extrudindo && atual >= 0 && (
+              <rect
+                x={Math.min(x, x + (atual % 2 ? 22 : -22))}
+                y={-(atual + 1) * ALT_CAMADA}
+                width="22"
+                height={ALT_CAMADA - 0.5}
+                rx="1.6"
+                fill="url(#quente)"
+                transform={atual % 2 ? `rotate(180 ${x + 11} ${-(atual + 0.5) * ALT_CAMADA})` : undefined}
+              />
+            )}
+          </g>
+          <rect x="50" y="0" width="202" height="9" rx="2" fill="#c4b49a" />
+          <rect x="50" y="0" width="202" height="3" fill="#d9cbb2" />
+          <rect x="60" y="9" width="182" height="8" fill="#3a403e" />
+          <rect x="40" y="2" width="12" height="10" rx="2" fill="#4b5350" />
+          <rect x="250" y="2" width="12" height="10" rx="2" fill="#4b5350" />
+          <text x="151" y="31" textAnchor="middle" fontSize="9" fontFamily={MONO} fill="#9aa39e">mesa PEI · 60 °C</text>
+        </g>
+
+        {/* Trilho do pórtico */}
+        <rect x="40" y="62" width="222" height="7" rx="3" fill="#4b5350" />
       </g>
-      {/* Fusos de Z */}
-      <line x1="44" y1="70" x2="44" y2="270" stroke="#4b5350" strokeWidth="3" />
-      <line x1="258" y1="70" x2="258" y2="270" stroke="#4b5350" strokeWidth="3" />
+
+      {/* Tubo de PTFE com o filamento dentro: acompanha o cabeçote */}
+      <path d={tubo} fill="none" stroke="#e8e5de" strokeOpacity="0.35" strokeWidth="5" strokeLinecap="round" />
+      <path d={tubo} fill="none" stroke={cor} strokeWidth="1.8" strokeLinecap="round" />
+
+      {/* Cabeçote */}
+      <g transform={`translate(${x - 93} 0)`}>
+        <path d="M70 52h46v32l-8 10h-30l-8-10z" fill="#e8e5de" />
+        {/* janela mostrando o fio descendo até o bico */}
+        <rect x="89" y="54" width="8" height="34" rx="2" fill="#2a2f2d" />
+        <line x1="93" y1="50" x2="93" y2="96" stroke={cor} strokeWidth="1.8" />
+        <rect x="74" y="58" width="12" height="5" rx="2" fill="#9aa39e" />
+        <rect x="100" y="58" width="12" height="5" rx="2" fill="#9aa39e" />
+        <path d="M88 94h10l-3 6h-4z" fill="#c9a227" />
+        <path d="M91 100h4l-2 2z" fill="#b8891a" />
+        {e.extrudindo && <circle cx="93" cy={BICO_Y + 0.8} r="1.7" fill="#ffe2a8" />}
+        <text x="93" y="81" textAnchor="middle" fontSize="7.5" fontWeight="700" fontFamily={MONO} fill="#c1351a" stroke="#e8e5de" strokeWidth="3" paintOrder="stroke">210 °C</text>
+      </g>
     </svg>
   );
 };

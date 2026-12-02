@@ -7,7 +7,7 @@ export const midia = (caminho: string) => `${BASE}${caminho.replace(/^\//, '')}`
 
 export const SITE = {
   nome: 'Oficinas',
-  professor: 'Prof. Abner Lucas',
+  professor: 'Prof. Ábner Lucas',
   instituicao: 'IFPA Campus Breves',
   cidade: 'Breves, Marajó (PA)',
   // E-mail de contato exibido no portal. Troque aqui se quiser outro endereço.

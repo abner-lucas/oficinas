@@ -12,7 +12,7 @@ export const Marca: React.FC<{ className?: string; claro?: boolean }> = ({ class
     </svg>
     <span className="leading-none">
       <span className={`block text-[19px] font-extrabold tracking-[-0.03em] ${claro ? 'text-white' : 'text-wb-ink'}`}>{SITE.nome}</span>
-      <span className={`mt-1 block font-key text-[10.5px] font-semibold ${claro ? 'text-white/70' : 'text-wb-ink-3'}`}>{SITE.professor.toLowerCase()}</span>
+      <span className={`mt-1 block font-key text-[10.5px] font-semibold ${claro ? 'text-white/70' : 'text-wb-ink-3'}`}>{SITE.professor}</span>
     </span>
   </span>
 );

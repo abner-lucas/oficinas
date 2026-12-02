@@ -1,6 +1,6 @@
-# Oficinas · Prof. Abner Lucas
+# Oficinas · Prof. Ábner Lucas
 
-Portal das oficinas práticas ministradas pelo Prof. Abner Lucas no IFPA Campus Breves. Cada oficina tem página própria, simuladores e material de apoio para praticar antes e continuar depois.
+Portal das oficinas práticas ministradas pelo Prof. Ábner Lucas no IFPA Campus Breves. Cada oficina tem página própria, simuladores e material de apoio para praticar antes e continuar depois.
 
 Site: https://abner-lucas.github.io/oficinas/
 

@@ -58,7 +58,7 @@ export default function Apoio() {
         <article className="tema-claro mx-auto max-w-[860px] rounded-[16px] border-[1.5px] border-wb-ink bg-white p-6 text-wb-ink shadow-[6px_6px_0_var(--wb-ink)] sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0">
           <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-wb-ink pb-4">
             <div>
-              <p className="text-[12px] font-bold tracking-wide text-wb-ink-2">OFICINAS · PROF. ABNER LUCAS — IFPA CAMPUS BREVES</p>
+              <p className="text-[12px] font-bold tracking-wide text-wb-ink-2">OFICINAS · PROF. ÁBNER LUCAS — IFPA CAMPUS BREVES</p>
               <h2 id="t-resumo" className="mt-1 text-[26px] font-extrabold leading-tight tracking-tight">Introdução à Impressão 3D</h2>
             </div>
             <p className="font-key text-[12px] text-wb-ink-2">{CONTATO.email}<br />{CONTATO.lab}</p>

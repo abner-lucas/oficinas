@@ -62,8 +62,7 @@ export const Inicio: React.FC = () => (
     <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-8 sm:pt-32">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div className="min-w-0">
-          <Rotulo>{SITE.professor.toLowerCase()} · {SITE.instituicao.toLowerCase()}</Rotulo>
-          <h1 className="mt-5 text-[clamp(2.8rem,7vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.03em]">
+          <h1 className="text-[clamp(2.8rem,7vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.03em]">
             <TituloPalavras texto="Oficinas para" />{' '}
             <span className="acento"><TituloPalavras texto="aprender fazendo." inicio={2} /></span>
           </h1>

@@ -75,7 +75,7 @@ export const Navbar: React.FC = () => {
         } ${rolou || aberto ? 'border-b-[1.5px] border-wb-ink bg-wb-canvas' : 'border-b-[1.5px] border-transparent'}`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1340px] items-center justify-between gap-4 px-4 sm:px-8">
-          <Link to="/" aria-label="Oficinas do Prof. Abner Lucas — início" className="min-w-0">
+          <Link to="/" aria-label="Oficinas do Prof. Ábner Lucas — início" className="min-w-0">
             <Marca />
           </Link>
 

@@ -163,7 +163,12 @@ export const Inicio: React.FC = () => (
           </h2>
           <p className="mt-3 max-w-2xl text-[16.5px] text-wb-ink-2">Equipamentos de verdade, na bancada, com turmas pequenas.</p>
         </div>
-        <a href={`mailto:${SITE.email}`} className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">{SITE.email}</a>
+        <div className="flex flex-wrap gap-3">
+          <a href={`mailto:${SITE.email}`} className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">{SITE.email}</a>
+          <a href={SITE.localSite} target="_blank" rel="noopener noreferrer" className="wb-btn h-13 bg-white px-6 text-[16px]">
+            {SITE.localSite.replace(/^https?:\/\//, '')} <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
       </Revelar>
     </SecaoViva>
   </>

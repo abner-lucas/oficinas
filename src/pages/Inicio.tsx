@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Clock, Gift, Globe, Mail, Users } from 'lucide-react';
 import { Cascata, CascataItem, Revelar, SecaoViva, TituloPalavras } from '../components/motion';
@@ -13,52 +13,125 @@ const PRINCIPIOS = [
   { n: '04', t: 'Material para continuar', d: 'Simuladores, guias e resumos ficam online para praticar antes e depois.' },
 ];
 
-/** Bancada ilustrada: a pilha de camadas cresce e as oficinas viram "peças" sobre ela */
-const BancadaHero: React.FC = () => (
-  <div className="relative mx-auto aspect-[5/4] w-full max-w-[520px]">
-    <svg viewBox="0 0 500 400" className="absolute inset-0 h-full w-full" role="img" aria-label="Ilustração: camadas coloridas empilhadas formando uma peça sobre a bancada">
-      <rect x="20" y="330" width="460" height="18" rx="9" className="tinta" />
-      <rect x="60" y="348" width="14" height="40" className="tinta" />
-      <rect x="426" y="348" width="14" height="40" className="tinta" />
-      {[
-        ['#D4FF3A', 70, 360],
-        ['#FF5A36', 90, 320],
-        ['#2563EB', 110, 280],
-        ['var(--wb-ink)', 130, 240],
-        ['#F5B700', 150, 200],
-        ['#FF5A36', 175, 150],
-        ['#D4FF3A', 200, 100],
-      ].map(([c, x, w], i) => (
-        <rect
-          key={i}
-          x={x as number}
-          y={300 - i * 34}
-          width={w as number}
-          height="28"
-          rx="14"
-          stroke="#11161D"
-          strokeWidth="2"
-          className="camada-svg"
-          style={{ fill: c as string, animationDelay: `${0.25 + i * 0.22}s`, animationDuration: '0.7s' }}
-        />
-      ))}
-      {/* bico desenhando a última camada */}
-      <g className="cabecote" style={{ animationDuration: '2.4s' }}>
-        <path d="M196 40h44v26l-10 12h-24l-10-12z" fill="#fff" stroke="#11161D" strokeWidth="2" />
-        <path d="M212 78h12l-6 10z" fill="#11161D" />
-      </g>
-    </svg>
-    <span className="flutua absolute right-0 top-[6%] rounded-full border-[1.5px] border-wb-ink bg-white px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '6deg' }}>
-      aprender fazendo
-    </span>
-    <span className="flutua absolute left-0 top-[38%] rounded-full border-[1.5px] border-wb-ink bg-wb-lime px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '-5deg', animationDelay: '-2s' }}>
-      camada por camada
-    </span>
-  </div>
-);
+/** Rede neural ao fundo: nós e conexões por onde passam pulsos de sinal */
+const NOS: [number, number][] = [[60, 70], [70, 190], [140, 120], [150, 250], [360, 60], [430, 150], [440, 260], [350, 190]];
+const LIGACOES: [number, number][] = [[0, 2], [1, 2], [1, 3], [2, 3], [4, 7], [5, 7], [6, 7], [4, 5], [5, 6]];
+
+/**
+ * Bancada do portal: um robô (robótica) cujos olhos acompanham o ponteiro, ligado a uma
+ * rede neural (IA) com pulsos de sinal, e uma engrenagem girando (cultura maker).
+ */
+const BancadaHero: React.FC = () => {
+  const ref = useRef<SVGSVGElement>(null);
+  const [olho, setOlho] = useState({ x: 0, y: 0 });
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const mover = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = ref.current?.getBoundingClientRect();
+        if (!r) return;
+        // centro da tela do robô no SVG (250, 190 de 500 × 400)
+        const dx = e.clientX - (r.left + r.width * 0.5), dy = e.clientY - (r.top + r.height * 0.475);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+        setOlho({ x: (dx / d) * 7 * k, y: (dy / d) * 5 * k });
+      });
+    };
+    addEventListener('pointermove', mover, { passive: true });
+    return () => {
+      removeEventListener('pointermove', mover);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const tinta = { stroke: 'var(--wb-ink)' };
+  return (
+    <div className="relative mx-auto aspect-[5/4] w-full max-w-[540px]">
+      <svg ref={ref} viewBox="0 0 500 400" className="absolute inset-0 h-full w-full" role="img" aria-label="Ilustração: um robô sobre a bancada, ligado a uma rede neural com sinais passando e uma engrenagem girando">
+        {/* rede neural */}
+        {LIGACOES.map(([a, b], i) => (
+          <g key={i}>
+            <line x1={NOS[a][0]} y1={NOS[a][1]} x2={NOS[b][0]} y2={NOS[b][1]} strokeWidth="2" style={{ ...tinta, strokeOpacity: 0.22 }} />
+            <line
+              x1={NOS[a][0]}
+              y1={NOS[a][1]}
+              x2={NOS[b][0]}
+              y2={NOS[b][1]}
+              pathLength={100}
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              className="pulso"
+              stroke={['#D4FF3A', '#FF5A36', '#2563EB'][i % 3]}
+              style={{ animationDelay: `${(i * 0.37) % 2.4}s` }}
+            />
+          </g>
+        ))}
+        {/* ligação da rede ao robô */}
+        <path d="M150 250 C190 262 196 236 200 222 M350 190 C326 196 312 202 300 212" fill="none" strokeWidth="2" strokeDasharray="4 4" style={{ ...tinta, strokeOpacity: 0.4 }} />
+        {NOS.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 11 : 8} strokeWidth="2" style={{ ...tinta, fill: i % 4 === 1 ? '#D4FF3A' : 'var(--wb-paper)' }} />
+        ))}
+
+        {/* engrenagem (maker) */}
+        <g transform="translate(418 342)">
+          <g className="gira">
+            {Array.from({ length: 10 }, (_, i) => (
+              <rect key={i} x="-6" y="-38" width="12" height="14" rx="3" fill="#F5B700" strokeWidth="2" transform={`rotate(${i * 36})`} style={tinta} />
+            ))}
+            <circle r="27" fill="#F5B700" strokeWidth="2" style={tinta} />
+            <circle r="9" strokeWidth="2" style={{ ...tinta, fill: 'var(--wb-canvas)' }} />
+          </g>
+        </g>
+
+        {/* bancada */}
+        <rect x="40" y="338" width="330" height="16" rx="8" className="tinta" />
+        <rect x="70" y="354" width="13" height="40" className="tinta" />
+        <rect x="330" y="354" width="13" height="40" className="tinta" />
+
+        {/* robô: esteiras */}
+        <rect x="168" y="300" width="164" height="36" rx="18" strokeWidth="2.5" style={{ ...tinta, fill: 'var(--wb-ink)' }} />
+        {[188, 222, 256, 290, 312].map((x) => (
+          <circle key={x} cx={x} cy="318" r="9" fill="#9aa1a9" strokeWidth="2" style={tinta} />
+        ))}
+        {/* corpo com placa de circuito */}
+        <rect x="185" y="238" width="130" height="66" rx="14" fill="#2563EB" strokeWidth="2.5" style={tinta} />
+        <path d="M200 255h30v14h20 M280 255v20h20 M215 290h40" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2" />
+        <circle cx="250" cy="269" r="5" fill="#D4FF3A" className="led" />
+        {/* braços: um segura uma chave inglesa */}
+        <path d="M315 262 l30 -18" strokeWidth="9" strokeLinecap="round" style={tinta} />
+        <path d="M342 246 l16 -30" strokeWidth="6" strokeLinecap="round" stroke="#9aa1a9" />
+        <circle cx="360" cy="212" r="9" fill="none" stroke="#9aa1a9" strokeWidth="6" />
+        <path d="M185 262 l-26 14" strokeWidth="9" strokeLinecap="round" style={tinta} />
+        {/* pescoço e cabeça */}
+        <rect x="238" y="222" width="24" height="18" fill="#9aa1a9" strokeWidth="2" style={tinta} />
+        <rect x="180" y="150" width="140" height="78" rx="20" strokeWidth="2.5" style={{ ...tinta, fill: 'var(--wb-paper)' }} />
+        <rect x="196" y="164" width="108" height="50" rx="12" fill="#11161D" />
+        <g transform={`translate(${olho.x} ${olho.y})`}>
+          <g className="pisca">
+            <circle cx="228" cy="189" r="10" fill="#D4FF3A" />
+            <circle cx="272" cy="189" r="10" fill="#D4FF3A" />
+          </g>
+        </g>
+        {/* antena */}
+        <path d="M250 150v-26" strokeWidth="3" style={tinta} />
+        <circle cx="250" cy="118" r="9" fill="#FF5A36" strokeWidth="2" className="led" style={tinta} />
+      </svg>
+      <span aria-hidden="true" className="flutua absolute left-[2%] top-[0%] rounded-full border-[1.5px] border-wb-ink bg-wb-lime px-3 py-1.5 font-key text-[12px] font-bold text-[#11161d] shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '-5deg' }}>
+        robótica
+      </span>
+      <span aria-hidden="true" className="flutua absolute right-[0%] top-[24%] rounded-full border-[1.5px] border-wb-ink bg-white px-3 py-1.5 font-key text-[12px] font-bold shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '6deg', animationDelay: '-2s' }}>
+        inteligência artificial
+      </span>
+      <span aria-hidden="true" className="flutua absolute bottom-[34%] left-[4%] rounded-full border-[1.5px] border-wb-ink bg-wb-orange px-3 py-1.5 font-key text-[12px] font-bold text-[#11161d] shadow-[3px_3px_0_var(--wb-ink)]" style={{ ['--giro' as string]: '-4deg', animationDelay: '-4s' }}>
+        maker
+      </span>
+    </div>
+  );
+};
 
 export const Inicio: React.FC = () => (
-  <>
+  <div className="portal">
     <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-8 sm:pt-32">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div className="min-w-0">
@@ -67,7 +140,7 @@ export const Inicio: React.FC = () => (
             <span className="acento"><TituloPalavras texto="aprender fazendo." inicio={2} /></span>
           </h1>
           <p className="wb-rise mt-7 max-w-[34rem] text-[18.5px] leading-relaxed text-wb-ink-2" style={{ animationDelay: '0.4s' }}>
-            Encontros curtos e práticos de tecnologia, abertos a estudantes, servidores e comunidade. Você chega sem saber e sai com algo feito por você, e o material continua aqui.
+            Encontros curtos e práticos de robótica, cultura maker e inteligência artificial, abertos a estudantes, servidores e comunidade. Você chega sem saber e sai com algo feito por você, e o material continua aqui.
           </p>
           <div className="wb-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '0.55s' }}>
             <a href="#oficinas" className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">Ver oficinas <ArrowRight className="h-4 w-4" /></a>
@@ -176,5 +249,5 @@ export const Inicio: React.FC = () => (
         </div>
       </Revelar>
     </SecaoViva>
-  </>
+  </div>
 );

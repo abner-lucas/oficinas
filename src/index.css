@@ -332,3 +332,23 @@ input[type='range'].faixa::-moz-range-thumb { width: 18px; height: 18px; border-
   font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
 }
 @media print { .sigla { text-decoration: none; } .sigla-balao { display: none; } }
+
+/* ---------------- Identidade do portal (robótica · maker · IA) ----------------
+   A pilha de camadas é a marca da oficina de 3D; no portal o glifo vira uma mini-rede neural. */
+.portal {
+  --glifo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 12.5 8 3.5 13 12.5Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='3.5' r='2.6'/%3E%3Ccircle cx='3' cy='12.5' r='2.6'/%3E%3Ccircle cx='13' cy='12.5' r='2.6'/%3E%3C/svg%3E");
+}
+.portal .glifo { animation: glifo-gira-no 6s linear infinite; transform-origin: center; }
+@keyframes glifo-gira-no { to { transform: rotate(360deg); } }
+
+/* sinal percorrendo a conexão da rede */
+.pulso { stroke-dasharray: 14 86; stroke-dashoffset: 100; animation: pulso 2.4s linear infinite; }
+@keyframes pulso { to { stroke-dashoffset: 0; } }
+.gira { animation: gira 12s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.pisca { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
+@keyframes pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .portal .glifo, .pulso, .gira, .pisca { animation: none; }
+  .pulso { stroke-dasharray: none; stroke-opacity: 0.6; }
+}

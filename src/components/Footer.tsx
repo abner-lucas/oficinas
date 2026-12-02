@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { Marca } from './Marca';
 import { OFICINAS, SITE } from '../data/site';
 
@@ -42,9 +42,25 @@ export const Footer: React.FC = () => (
       </nav>
     </div>
     <div className="border-t border-white/10">
-      <p className="mx-auto max-w-[1320px] px-5 py-5 font-key text-[12px] text-white/55 sm:px-8">
-        © 2026 {SITE.professor} · {SITE.instituicao}
-      </p>
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+        <p className="font-key text-[12px] text-white/55">
+          © 2026 {SITE.professor} · {SITE.instituicao}
+        </p>
+        <button
+          type="button"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            })
+          }
+          className="wb-btn wb-btn-primary h-10 min-h-[40px] px-4 text-[13.5px]"
+          aria-label="Voltar ao topo da página"
+        >
+          <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          Voltar ao topo
+        </button>
+      </div>
     </div>
   </footer>
 );

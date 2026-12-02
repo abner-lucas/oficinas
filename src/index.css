@@ -32,7 +32,7 @@
   --pontos: radial-gradient(circle at 1px 1px, rgb(17 22 29 / 0.13) 1px, transparent 1.4px);
 }
 
-:root { --wb-paper: #ffffff; color-scheme: light; }
+:root { --wb-paper: #ffffff; --wb-logo-olho: #d4ff3a; color-scheme: light; }
 
 /* ---------------- Modo escuro ----------------
    Segue o sistema por padrão; o botão do cabeçalho grava data-theme no <html>. */
@@ -42,6 +42,7 @@
     --wb-ink: #eef1e8; --wb-ink-2: #bcc4cd; --wb-ink-3: #8f99a5;
     --wb-line: #2c3540; --wb-grid: #222a34;
     --wb-orange-ink: #ff8466;
+    --wb-logo-olho: #16803c;
     --pontos: radial-gradient(circle at 1px 1px, rgb(238 241 232 / 0.09) 1px, transparent 1.4px);
     color-scheme: dark;
   }
@@ -51,6 +52,7 @@
   --wb-ink: #eef1e8; --wb-ink-2: #bcc4cd; --wb-ink-3: #8f99a5;
   --wb-line: #2c3540; --wb-grid: #222a34;
   --wb-orange-ink: #ff8466;
+  --wb-logo-olho: #16803c;
   --pontos: radial-gradient(circle at 1px 1px, rgb(238 241 232 / 0.09) 1px, transparent 1.4px);
   color-scheme: dark;
 }

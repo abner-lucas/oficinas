@@ -9,6 +9,7 @@ import { SITE } from '../data/site';
 export const Marca: React.FC<{ className?: string; claro?: boolean }> = ({ className = '', claro = false }) => {
   const fundo = claro ? '#fff' : 'var(--wb-ink)';
   const tinta = claro ? '#11161D' : 'var(--wb-canvas)';
+  const olho = claro ? '#16803c' : 'var(--wb-logo-olho)';
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0" aria-hidden="true">
@@ -20,8 +21,8 @@ export const Marca: React.FC<{ className?: string; claro?: boolean }> = ({ class
         <rect x="7.5" y="11.5" width="25" height="19" rx="6" fill="none" strokeWidth="2.4" style={{ stroke: tinta }} />
         {/* olhos-nós ligados pela trilha */}
         <path d="M14.5 21h11" strokeWidth="2" strokeDasharray="2 2" style={{ stroke: tinta }} />
-        <circle cx="14.5" cy="21" r="3.6" fill="#D4FF3A" />
-        <circle cx="25.5" cy="21" r="3.6" fill="#D4FF3A" />
+        <circle cx="14.5" cy="21" r="3.6" style={{ fill: olho }} />
+        <circle cx="25.5" cy="21" r="3.6" style={{ fill: olho }} />
         {/* pés de bancada */}
         <path d="M13 34h14" strokeWidth="2.4" strokeLinecap="round" style={{ stroke: tinta }} />
       </svg>

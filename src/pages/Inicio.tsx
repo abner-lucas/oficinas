@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Clock, Gift, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, Gift, Globe, Mail, Users } from 'lucide-react';
 import { Cascata, CascataItem, Revelar, SecaoViva, TituloPalavras } from '../components/motion';
 import { Rotulo, TituloSecao } from '../components/ui';
 import { OFICINAS, SITE } from '../data/site';
@@ -164,9 +164,14 @@ export const Inicio: React.FC = () => (
           <p className="mt-3 max-w-2xl text-[16.5px] text-wb-ink-2">Equipamentos de verdade, na bancada, com turmas pequenas.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href={`mailto:${SITE.email}`} className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">{SITE.email}</a>
+          <a href={`mailto:${SITE.email}`} className="wb-btn wb-btn-primary h-13 px-6 text-[16px]">
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {SITE.email}
+          </a>
           <a href={SITE.localSite} target="_blank" rel="noopener noreferrer" className="wb-btn h-13 bg-white px-6 text-[16px]">
-            {SITE.localSite.replace(/^https?:\/\//, '')} <ArrowUpRight className="h-4 w-4" />
+            <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {SITE.localSite.replace(/^https?:\/\//, '')}
+            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </Revelar>

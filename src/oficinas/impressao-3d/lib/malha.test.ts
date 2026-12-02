@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { area, balancos, caixa, contornos, normalDeitar, volume } from './malha.ts';
-import { estimar } from './estimativa.ts';
 
 /** Caixa sólida [0,a]×[0,b]×[0,c] com normais para fora */
 function cubo(a: number, b: number, c: number, z0 = 0): number[] {
@@ -41,16 +40,4 @@ test('corte no meio do bloco dá um contorno fechado com o perímetro certo', ()
   let per = 0;
   for (let i = 2; i < c[0].length; i += 2) per += Math.hypot(c[0][i] - c[0][i - 2], c[0][i + 1] - c[0][i - 1]);
   assert.ok(Math.abs(per - 60) < 0.01, String(per));
-});
-
-test('estimativa: mais preenchimento gasta mais; camada fina demora mais', () => {
-  const g = { volume: 8000, area: 2400, altura: 20, volumeSobBalancos: 0 };
-  const base = { alturaCamada: 0.2, paredes: 3, preenchimento: 0.15, suportes: false };
-  const a = estimar(g, base);
-  assert.ok(estimar(g, { ...base, preenchimento: 0.8 }).gramas > a.gramas);
-  assert.ok(estimar(g, { ...base, alturaCamada: 0.12 }).minutos > a.minutos);
-  assert.equal(a.camadas, 100);
-  // Tag 50×22×3.2: alguns minutos e poucos gramas
-  const tag = estimar({ volume: 3400, area: 2700, altura: 3.2, volumeSobBalancos: 0 }, base);
-  assert.ok(tag.minutos > 3 && tag.minutos < 7 && tag.gramas > 3 && tag.gramas < 6, JSON.stringify(tag));
 });

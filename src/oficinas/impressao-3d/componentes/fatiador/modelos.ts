@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
-import fonteJson from 'three/examples/fonts/helvetiker_bold.typeface.json';
+import fonteNegrito from 'three/examples/fonts/helvetiker_bold.typeface.json';
+import fonteNormal from 'three/examples/fonts/helvetiker_regular.typeface.json';
 
 export type ModeloId = 'chaveiro' | 'suporte' | 'engrenagem' | 'arquivo';
 
@@ -79,17 +80,74 @@ export function malhaDeStl(geo: THREE.BufferGeometry): Float32Array {
   return paraMalha(geo);
 }
 
-let fonte: ReturnType<FontLoader['parse']> | null = null;
+/* ---------------- Primitivos (Adicionar Primitivo / Adicionar Peça) ---------------- */
+
+export type Forma = 'cubo' | 'cilindro' | 'disco';
+/** Tamanhos com que o ElegooSlicer cria os primitivos na Centauri Carbon (10% da mesa de 256 mm) */
+export const TAMANHO_PRIMITIVO: Record<Forma, [number, number, number]> = {
+  cubo: [25.6, 25.6, 25.6],
+  cilindro: [25.6, 25.6, 25.6],
+  disco: [25.6, 25.6, 0.2],
+};
+
+/** Furo (peça negativa) no plano da base, em mm a partir do centro do objeto */
+export type Furo = { forma: 'cubo' | 'cilindro'; x: number; y: number; sx: number; sy: number };
+
+const contorno = (forma: Forma | 'cubo', sx: number, sy: number, x = 0, y = 0, furo = false) => {
+  const p = furo ? new THREE.Path() : new THREE.Shape();
+  if (forma === 'cubo') {
+    const pts = [[-sx / 2, -sy / 2], [sx / 2, -sy / 2], [sx / 2, sy / 2], [-sx / 2, sy / 2]];
+    if (furo) pts.reverse();
+    p.moveTo(x + pts[0][0], y + pts[0][1]);
+    pts.slice(1).forEach(([a, b]) => p.lineTo(x + a, y + b));
+    p.closePath();
+  } else p.absellipse(x, y, sx / 2, sy / 2, 0, Math.PI * 2, furo, 0);
+  return p;
+};
+
+const cabeDentro = (base: Forma, [bx, by]: number[], f: Furo, folga = 0.4) => {
+  const rx = f.sx / 2 + folga, ry = f.sy / 2 + folga;
+  if (base === 'cubo') return Math.abs(f.x) + rx <= bx / 2 && Math.abs(f.y) + ry <= by / 2;
+  // dentro da elipse: testa os 4 extremos do furo
+  return [[f.x + rx, f.y], [f.x - rx, f.y], [f.x, f.y + ry], [f.x, f.y - ry]].every(([x, y]) => (x / (bx / 2)) ** 2 + (y / (by / 2)) ** 2 <= 1);
+};
+
+/**
+ * Objeto-base com os furos já recortados (o fatiador faz essa subtração ao fatiar).
+ * Furos que encostam na borda ficam de fora no simulador e são devolvidos em `ignorados`.
+ */
+export function gerarBase(forma: Forma, tam: [number, number, number], furos: Furo[]) {
+  const shape = contorno(forma, tam[0], tam[1]) as THREE.Shape;
+  const ignorados: number[] = [];
+  furos.forEach((f, i) => (cabeDentro(forma, tam, f) ? shape.holes.push(contorno(f.forma, f.sx, f.sy, f.x, f.y, true) as THREE.Path) : ignorados.push(i)));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: tam[2], bevelEnabled: false, curveSegments: 48 });
+  const s = g.index ? g.toNonIndexed() : g;
+  return { malha: new Float32Array(s.getAttribute('position').array), ignorados };
+}
+
+/** Sólido simples (peça positiva ou desenho da peça negativa), base em z = z0 */
+export function gerarSolido(forma: 'cubo' | 'cilindro', sx: number, sy: number, sz: number, x: number, y: number, z0: number) {
+  const g = new THREE.ExtrudeGeometry(contorno(forma, sx, sy, x, y) as THREE.Shape, { depth: sz, bevelEnabled: false, curveSegments: 48 });
+  g.translate(0, 0, z0);
+  const s = g.index ? g.toNonIndexed() : g;
+  return new Float32Array(s.getAttribute('position').array);
+}
+
+const fontes: Partial<Record<'normal' | 'negrito', ReturnType<FontLoader['parse']>>> = {};
 
 /** Letras sem acento (a fonte 3D só tem o alfabeto básico) */
-export const limparTexto = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\x20-\x7E]/g, '');
+export const limparTexto = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^ -~]/g, '');
 
-/** Texto em relevo deitado no plano XY, base em z = 0, centrado em (0,0) */
-export function gerarTexto(texto: string, altura: number, relevo: number): Float32Array | null {
+/**
+ * Texto em relevo deitado no plano XY, base em z = 0, centrado em (0,0).
+ * `altura` = tamanho da fonte em mm (como o campo Altura do Relevo); `relevo` = Profundidade.
+ */
+export function gerarTexto(texto: string, altura: number, relevo: number, negrito = true): Float32Array | null {
   const t = limparTexto(texto).trim();
   if (!t) return null;
-  fonte ??= new FontLoader().parse(fonteJson as never);
-  const g = new TextGeometry(t, { font: fonte, size: altura, depth: relevo, curveSegments: 4, bevelEnabled: false });
+  const k = negrito ? 'negrito' : 'normal';
+  fontes[k] ??= new FontLoader().parse((negrito ? fonteNegrito : fonteNormal) as never);
+  const g = new TextGeometry(t, { font: fontes[k]!, size: altura, depth: relevo, curveSegments: 4, bevelEnabled: false });
   const s = g.index ? g.toNonIndexed() : g;
   s.computeBoundingBox();
   const b = s.boundingBox!;

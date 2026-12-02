@@ -22,8 +22,8 @@ src/
     impressao-3d/         # uma pasta por oficina
       dados.ts            # textos, links, listas
       Apresentacao.tsx …  # páginas da oficina
-      componentes/        # ilustrações e simulador do fatiador (three.js)
-      lib/                # cálculos puros + testes
+      componentes/        # ilustrações e réplica do ElegooSlicer (three.js)
+      lib/                # fatiamento, calculadora do rolo, gerador de .3MF (com testes)
 ```
 
 ### Nova oficina

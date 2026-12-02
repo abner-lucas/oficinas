@@ -12,13 +12,21 @@ type Props = {
   contornos: number[][];
   cor: string;
   foraDaMesa: boolean;
+  /** peças negativas (furos) desenhadas translúcidas, como no ElegooSlicer */
+  negativas?: Float32Array | null;
+  /** Pré-visualizar: contornos de todas as camadas até a atual, coloridos [x0,y0,x1,y1,..] por camada */
+  caminhos?: { z: number; contornos: number[][]; cor: string }[] | null;
+  /** clique sem arrastar: diz se acertou a peça e onde (px dentro da cena) */
+  aoClicar?: (e: { acertou: boolean; x: number; y: number; botao: 'esq' | 'dir' }) => void;
+  /** Pré-visualizar mostra só os caminhos (a peça vira um vulto) */
+  soCaminhos?: boolean;
 };
 
 function texturaMesa() {
   const c = document.createElement('canvas');
   c.width = c.height = 1024;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#3b3f3d';
+  g.fillStyle = '#444646';
   g.fillRect(0, 0, 1024, 1024);
   // textura granulada do PEI
   for (let i = 0; i < 9000; i++) {
@@ -50,8 +58,10 @@ function geometria(pos: Float32Array | null) {
   return g;
 }
 
-export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contornos, cor, foraDaMesa }) => {
+export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contornos, cor, foraDaMesa, negativas, caminhos, aoClicar, soCaminhos }) => {
   const hostRef = useRef<HTMLDivElement>(null);
+  const cliqueRef = useRef(aoClicar);
+  cliqueRef.current = aoClicar;
   const s = useRef<{
     render: () => void;
     peca: THREE.Mesh;
@@ -61,6 +71,8 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     linhas: THREE.LineSegments;
     plano: THREE.Plane;
     moldura: THREE.LineSegments;
+    neg: THREE.Mesh;
+    trilhas: THREE.LineSegments;
   } | null>(null);
 
   useEffect(() => {
@@ -72,7 +84,7 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
     const cena = new THREE.Scene();
-    cena.background = new THREE.Color('#e9ebee'); // fundo claro como o tema padrão do ElegooSlicer
+    cena.background = new THREE.Color('#e7e7e7'); // cor medida na tela do ElegooSlicer
     const cam = new THREE.PerspectiveCamera(38, 1, 1, 3000);
     cam.up.set(0, 0, 1);
     cam.position.set(90, -260, 190);
@@ -99,7 +111,7 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     cena.add(borda);
     const moldura = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.PlaneGeometry(MESA, MESA)),
-      new THREE.LineBasicMaterial({ color: 0x1a86f0 })
+      new THREE.LineBasicMaterial({ color: 0x5a5d5f })
     );
     cena.add(moldura);
 
@@ -109,7 +121,25 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     const bal = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xdc2626, polygonOffset: true, polygonOffsetFactor: -1, clippingPlanes: [plano], side: THREE.DoubleSide }));
     const sup = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0x1e8e3e, transparent: true, opacity: 0.55, clippingPlanes: [plano], side: THREE.DoubleSide, depthWrite: false }));
     const linhas = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x1f2329 }));
-    cena.add(peca, fantasma, bal, sup, linhas);
+    const neg = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0x8a8f94, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide }));
+    const trilhas = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true }));
+    cena.add(peca, fantasma, bal, sup, linhas, neg, trilhas);
+
+    // Clique (sem arrastar a câmera) seleciona a peça; botão direito abre o menu
+    const ray = new THREE.Raycaster();
+    let inicio: { x: number; y: number } | null = null;
+    const el = renderer.domElement;
+    const desce = (e: PointerEvent) => (inicio = { x: e.clientX, y: e.clientY });
+    const sobe = (e: PointerEvent) => {
+      if (!inicio || Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 4) return;
+      const r = el.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+      const acertou = !!peca.geometry.getAttribute('position') && ray.intersectObject(peca).length > 0;
+      cliqueRef.current?.({ acertou, x: e.clientX - r.left, y: e.clientY - r.top, botao: e.button === 2 ? 'dir' : 'esq' });
+    };
+    el.addEventListener('pointerdown', desce);
+    el.addEventListener('pointerup', sobe);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
 
     let raf = 0, visivel = true;
     const render = () => renderer.render(cena, cam);
@@ -132,12 +162,14 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
       if (visivel) raf = requestAnimationFrame(laco);
     });
     io.observe(host);
-    s.current = { render, peca, fantasma, bal, sup, linhas, plano, moldura };
+    s.current = { render, peca, fantasma, bal, sup, linhas, plano, moldura, neg, trilhas };
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      el.removeEventListener('pointerdown', desce);
+      el.removeEventListener('pointerup', sobe);
       ctr.dispose();
       renderer.dispose();
       host.removeChild(renderer.domElement);
@@ -165,7 +197,7 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     const c = s.current;
     if (!c) return;
     (c.peca.material as THREE.MeshStandardMaterial).color.set(cor);
-    (c.moldura.material as THREE.LineBasicMaterial).color.set(foraDaMesa ? 0xdc2626 : 0x1a86f0);
+    (c.moldura.material as THREE.LineBasicMaterial).color.set(foraDaMesa ? 0xdc2626 : 0x5a5d5f);
   }, [cor, foraDaMesa]);
 
   useEffect(() => {
@@ -173,6 +205,8 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     if (!c) return;
     c.plano.constant = zCorte ?? 1e6;
     c.fantasma.visible = zCorte !== null;
+    c.peca.visible = !soCaminhos;
+    c.bal.visible = !soCaminhos;
     const pts: number[] = [];
     if (zCorte !== null) {
       for (const l of contornos) for (let i = 2; i < l.length; i += 2) pts.push(l[i - 2], l[i - 1], zCorte, l[i], l[i + 1], zCorte);
@@ -181,7 +215,36 @@ export const Cena: React.FC<Props> = ({ malha, balanco, suporte, zCorte, contorn
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     c.linhas.geometry = g;
-  }, [zCorte, contornos]);
+  }, [zCorte, contornos, soCaminhos]);
+
+  useEffect(() => {
+    const c = s.current;
+    if (!c) return;
+    c.neg.geometry.dispose();
+    c.neg.geometry = geometria(negativas ?? null);
+    c.neg.visible = zCorte === null;
+  }, [negativas, zCorte]);
+
+  // Caminhos da Pré-visualizar: cada camada com a cor do seu tipo de linha
+  useEffect(() => {
+    const c = s.current;
+    if (!c) return;
+    const pos: number[] = [], cores: number[] = [];
+    const col = new THREE.Color();
+    for (const cam of caminhos ?? []) {
+      col.set(cam.cor);
+      for (const l of cam.contornos)
+        for (let i = 2; i < l.length; i += 2) {
+          pos.push(l[i - 2], l[i - 1], cam.z, l[i], l[i + 1], cam.z);
+          cores.push(col.r, col.g, col.b, col.r, col.g, col.b);
+        }
+    }
+    c.trilhas.geometry.dispose();
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(cores, 3));
+    c.trilhas.geometry = g;
+  }, [caminhos]);
 
   return (
     <div

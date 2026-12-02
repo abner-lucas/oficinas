@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { LARGURA_LINHA } from '../../lib/estimativa';
+import { LARGURA as LARGURA_LINHA } from '../../lib/fatiamento';
 
-export type Padrao = 'zigue' | 'grade' | 'giroide';
+export type Padrao = 'zigue' | 'grade' | 'linha' | 'cubico' | 'giroide';
 
 /** Cores do "Tipo de Linha" na Pré-visualização do ElegooSlicer/OrcaSlicer */
 export const CORES_LINHA = {
@@ -9,8 +9,10 @@ export const CORES_LINHA = {
   interno: '#FFE64D',
   preenchimento: '#B03029',
   topo: '#F04040',
-  base: '#9654CC',
-  suporte: '#00C000',
+  base: '#665CC7',
+  solido: '#9654CC',
+  suporte: '#5ED194',
+  saia: '#00876E',
 };
 
 type Props = {
@@ -21,7 +23,7 @@ type Props = {
   padrao: Padrao;
   camada: number; // índice 1..total
   total: number;
-  solida: 'topo' | 'base' | null; // camadas sólidas de topo/base (100%)
+  solida: 'topo' | 'base' | 'solido' | null; // camadas sólidas (100%)
 };
 
 /**
@@ -77,7 +79,7 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
     const dens = solida ? 1 : preenchimento;
     if (dens > 0) {
       const lw = Math.max(1, LARGURA_LINHA * esc * 0.9);
-      g.strokeStyle = solida === 'topo' ? CORES_LINHA.topo : solida === 'base' ? CORES_LINHA.base : CORES_LINHA.preenchimento;
+      g.strokeStyle = solida ? CORES_LINHA[solida] : CORES_LINHA.preenchimento;
       g.lineWidth = lw;
       const diag = Math.hypot(W, H);
       const esp = Math.max(lw * 1.05, ((solida ? 1 : padrao === 'grade' ? 2 : 1) * LARGURA_LINHA * esc) / dens);
@@ -95,7 +97,15 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
           g.stroke();
         }
       } else {
-        const angs = solida ? [camada % 2 ? Math.PI / 4 : -Math.PI / 4] : padrao === 'grade' ? [Math.PI / 4, -Math.PI / 4] : [camada % 2 ? Math.PI / 4 : -Math.PI / 4];
+        const angs = solida
+          ? [camada % 2 ? Math.PI / 4 : -Math.PI / 4]
+          : padrao === 'grade'
+            ? [Math.PI / 4, -Math.PI / 4]
+            : padrao === 'linha'
+              ? [Math.PI / 4]
+              : padrao === 'cubico'
+                ? [((camada % 3) * Math.PI) / 3]
+                : [camada % 2 ? Math.PI / 4 : -Math.PI / 4];
         for (const a of angs) {
           g.save();
           g.translate(W / 2, H / 2);
@@ -117,7 +127,7 @@ export const CorteCamada: React.FC<Props> = ({ contornos, caixa, paredes, preenc
 
     g.fillStyle = 'rgba(255,255,255,0.75)';
     g.font = "12px 'JetBrains Mono Variable', monospace";
-    g.fillText(`Camada ${camada}/${total}${solida === 'topo' ? ' · superfície superior' : solida === 'base' ? ' · superfície inferior' : ''}`, 12, H - 12);
+    g.fillText(`Camada ${camada}/${total}${solida === 'topo' ? ' · superfície superior' : solida === 'base' ? ' · superfície inferior' : solida === 'solido' ? ' · preenchimento sólido' : ''}`, 12, H - 12);
   }, [contornos, caixa, paredes, preenchimento, padrao, camada, total, solida]);
 
   return (

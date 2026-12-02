@@ -258,8 +258,8 @@ const Leva: React.FC<{
         <ChaveiroSvg texto={nome} cor={cor} icone={icone} className="w-full" />
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            ['tempo por peça', '≈ 4 min'],
-            ['filamento', '≈ 3,5 g'],
+            ['tempo por peça', '≈ 6 min'],
+            ['filamento', '≈ 3 g'],
             ['camadas', '21'],
           ].map(([l, v]) => (
             <div key={l} className="wb-panel px-2 py-3">
@@ -268,7 +268,7 @@ const Leva: React.FC<{
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-[12.5px] text-wb-ink-3">Estimativa do simulador com a predefinição 0.20mm Standard (2 perímetros, 15%) e nome com 1 mm de relevo.</p>
+        <p className="mt-2 text-[12.5px] text-wb-ink-3">Medido no ElegooSlicer com a predefinição 0.20mm Standard (2 perímetros, 15%) e nome com 1 mm de relevo: 5m56s e 3,02 g.</p>
       </Revelar>
     </div>
   </SecaoViva>
@@ -300,7 +300,7 @@ const Bancada: React.FC = () => (
 );
 
 const PAGINAS = [
-  { to: '/impressao-3d/fatiador', t: 'Simulador de fatiador', d: 'Importe, deite, escale, grave o nome e veja camada por camada com estimativa de tempo e filamento.', cor: 'var(--wb-green)' },
+  { to: '/impressao-3d/fatiador', t: 'Simulador do ElegooSlicer', d: 'Réplica do ElegooSlicer: crie o chaveiro do zero (cubo, furo, nome em relevo), fatie, veja camada por camada e baixe o projeto .3MF. Inclui a calculadora do rolo de 1 kg.', cor: 'var(--wb-green)' },
   { to: '/impressao-3d/modelagem', t: 'Modelagem 3D', d: 'Baixar, adaptar ou modelar do zero; formatos de arquivo, escala em milímetros e o que torna uma peça boa para imprimir.', cor: 'var(--wb-blue)' },
   { to: '/impressao-3d/modelos', t: 'Onde achar modelos', d: 'MakerWorld, Printables, Thingiverse e Thangs, com termos de busca em inglês e checklist para iniciante.', cor: 'var(--wb-orange)' },
   { to: '/impressao-3d/apoio', t: 'Material de apoio', d: 'Glossário e resumo de uma página para imprimir e levar para a bancada.', cor: 'var(--wb-purple)' },

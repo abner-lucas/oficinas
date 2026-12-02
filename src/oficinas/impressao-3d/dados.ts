@@ -10,7 +10,7 @@ export const CONTATO = { email: SITE.email, site: SITE.localSite, lab: SITE.loca
 /** Subpáginas desta oficina (menu secundário) */
 export const ROTAS = [
   { to: '/impressao-3d', rotulo: 'Apresentação', curto: 'Oficina' },
-  { to: '/impressao-3d/fatiador', rotulo: 'Simulador de fatiador', curto: 'Fatiador' },
+  { to: '/impressao-3d/fatiador', rotulo: 'Simulador do ElegooSlicer', curto: 'Fatiador' },
   { to: '/impressao-3d/modelagem', rotulo: 'Modelagem 3D', curto: 'Modelagem' },
   { to: '/impressao-3d/modelos', rotulo: 'Onde achar modelos', curto: 'Modelos' },
   { to: '/impressao-3d/apoio', rotulo: 'Material de apoio', curto: 'Apoio' },
